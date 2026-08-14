@@ -1,0 +1,54 @@
+```yaml
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: cloudpay-dev-quota
+  namespace: cloudpay-dev
+spec:
+  hard:
+    requests.cpu: "4"
+    requests.memory: 8Gi
+    limits.cpu: "8"
+    limits.memory: 16Gi
+    pods: "30"
+    services: "20"
+    configmaps: "50"
+    secrets: "50"
+    persistentvolumeclaims: "20"
+
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: cloudpay-staging-quota
+  namespace: cloudpay-staging
+spec:
+  hard:
+    requests.cpu: "8"
+    requests.memory: 16Gi
+    limits.cpu: "16"
+    limits.memory: 32Gi
+    pods: "50"
+    services: "30"
+    configmaps: "75"
+    secrets: "75"
+    persistentvolumeclaims: "30"
+
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: cloudpay-prod-quota
+  namespace: cloudpay-prod
+spec:
+  hard:
+    requests.cpu: "16"
+    requests.memory: 32Gi
+    limits.cpu: "32"
+    limits.memory: 64Gi
+    pods: "100"
+    services: "50"
+    configmaps: "100"
+    secrets: "100"
+    persistentvolumeclaims: "50"
+```

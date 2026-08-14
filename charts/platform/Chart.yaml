@@ -1,0 +1,13 @@
+apiVersion: v2
+name: platform
+description: CloudPay Platform Helm subchart
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - cloudpay
+  - fintech
+  - kubernetes
+  - platform
+maintainers:
+  - name: CloudPay DevOps Team

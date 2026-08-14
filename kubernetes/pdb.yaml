@@ -1,0 +1,60 @@
+```yaml
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: gateway-pdb
+  namespace: cloudpay-dev
+  labels:
+    app.kubernetes.io/part-of: cloudpay
+    app.kubernetes.io/component: gateway
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: gateway
+
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: auth-service-pdb
+  namespace: cloudpay-dev
+  labels:
+    app.kubernetes.io/part-of: cloudpay
+    app.kubernetes.io/component: auth-service
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: auth-service
+
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: payment-service-pdb
+  namespace: cloudpay-dev
+  labels:
+    app.kubernetes.io/part-of: cloudpay
+    app.kubernetes.io/component: payment-service
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: payment-service
+
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: transaction-service-pdb
+  namespace: cloudpay-dev
+  labels:
+    app.kubernetes.io/part-of: cloudpay
+    app.kubernetes.io/component: transaction-service
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: transaction-service
+```

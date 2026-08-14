@@ -1,0 +1,40 @@
+```yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cloudpay-system
+  labels:
+    app.kubernetes.io/part-of: cloudpay
+    environment: platform
+    name: cloudpay-system
+
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cloudpay-dev
+  labels:
+    app.kubernetes.io/part-of: cloudpay
+    environment: dev
+    name: cloudpay-dev
+
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cloudpay-staging
+  labels:
+    app.kubernetes.io/part-of: cloudpay
+    environment: staging
+    name: cloudpay-staging
+
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cloudpay-prod
+  labels:
+    app.kubernetes.io/part-of: cloudpay
+    environment: prod
+    name: cloudpay-prod
+```

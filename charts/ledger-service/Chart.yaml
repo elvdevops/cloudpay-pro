@@ -1,0 +1,13 @@
+apiVersion: v2
+name: ledger-service
+description: CloudPay Ledger Service Helm subchart
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - cloudpay
+  - fintech
+  - kubernetes
+  - ledger-service
+maintainers:
+  - name: CloudPay DevOps Team

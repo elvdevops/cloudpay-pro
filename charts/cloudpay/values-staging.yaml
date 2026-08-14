@@ -1,0 +1,119 @@
+```yaml
+global:
+  environment: staging
+
+  image:
+    pullPolicy: IfNotPresent
+    tag: "staging"
+
+  config:
+    logLevel: info
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 1
+      memory: 1Gi
+
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 75
+
+  pdb:
+    enabled: true
+    minAvailable: 1
+
+  monitoring:
+    enabled: true
+    metricsPort: 8080
+
+frontend:
+  replicaCount: 2
+
+  image:
+    tag: "staging"
+
+  ingress:
+    enabled: true
+    host: "staging.cloudpay.example.com"
+
+adminPortal:
+  enabled: true
+
+  replicaCount: 2
+
+  image:
+    tag: "staging"
+
+  ingress:
+    enabled: true
+    host: "admin-staging.cloudpay.example.com"
+
+gateway:
+  replicaCount: 2
+
+  image:
+    tag: "staging"
+
+authService:
+  replicaCount: 2
+
+  image:
+    tag: "staging"
+
+userService:
+  replicaCount: 2
+
+  image:
+    tag: "staging"
+
+paymentService:
+  replicaCount: 2
+
+  image:
+    tag: "staging"
+
+transactionService:
+  replicaCount: 2
+
+  image:
+    tag: "staging"
+
+ledgerService:
+  replicaCount: 2
+
+  image:
+    tag: "staging"
+
+notificationService:
+  replicaCount: 2
+
+  image:
+    tag: "staging"
+
+reportingService:
+  replicaCount: 2
+
+  image:
+    tag: "staging"
+
+fraudDetection:
+  replicaCount: 2
+
+  image:
+    tag: "staging"
+
+auditService:
+  replicaCount: 2
+
+  image:
+    tag: "staging"
+
+platform:
+  enabled: false
+```

@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ include "fraud-detection.fullname" . }}-test-connection"
+  labels:
+    {{- include "fraud-detection.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": test
+spec:
+  restartPolicy: Never
+  containers:
+    - name: wget
+      image: busybox:1.36
+      command:
+        - wget
+        - "-qO-"
+        - "http://{{ include "fraud-detection.fullname" . }}:{{ .Values.service.port }}{{ .Values.health.path }}"

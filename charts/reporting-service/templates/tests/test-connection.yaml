@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ include "reporting-service.fullname" . }}-test-connection"
+  labels:
+    {{- include "reporting-service.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": test
+spec:
+  restartPolicy: Never
+  containers:
+    - name: wget
+      image: busybox:1.36
+      command:
+        - wget
+        - "-qO-"
+        - "http://{{ include "reporting-service.fullname" . }}:{{ .Values.service.port }}{{ .Values.health.path }}"

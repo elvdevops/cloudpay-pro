@@ -1,0 +1,66 @@
+```yaml
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: cloudpay-dev-limits
+  namespace: cloudpay-dev
+spec:
+  limits:
+    - type: Container
+      default:
+        cpu: "500m"
+        memory: 512Mi
+      defaultRequest:
+        cpu: "100m"
+        memory: 128Mi
+      max:
+        cpu: "2"
+        memory: 4Gi
+      min:
+        cpu: "10m"
+        memory: 16Mi
+
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: cloudpay-staging-limits
+  namespace: cloudpay-staging
+spec:
+  limits:
+    - type: Container
+      default:
+        cpu: "500m"
+        memory: 512Mi
+      defaultRequest:
+        cpu: "100m"
+        memory: 128Mi
+      max:
+        cpu: "4"
+        memory: 8Gi
+      min:
+        cpu: "10m"
+        memory: 16Mi
+
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: cloudpay-prod-limits
+  namespace: cloudpay-prod
+spec:
+  limits:
+    - type: Container
+      default:
+        cpu: "1"
+        memory: 1Gi
+      defaultRequest:
+        cpu: "250m"
+        memory: 256Mi
+      max:
+        cpu: "8"
+        memory: 16Gi
+      min:
+        cpu: "10m"
+        memory: 32Mi
+```
