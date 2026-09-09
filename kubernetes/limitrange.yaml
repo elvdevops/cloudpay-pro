@@ -1,4 +1,3 @@
-```yaml
 apiVersion: v1
 kind: LimitRange
 metadata:
@@ -63,4 +62,3 @@ spec:
       min:
         cpu: "10m"
         memory: 32Mi
-```

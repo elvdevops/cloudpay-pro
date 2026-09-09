@@ -1,0 +1,61 @@
+services:
+
+  frontend:
+    environment:
+      NODE_ENV: development
+      VITE_API_URL: http://localhost:${GATEWAY_PORT}
+
+  admin-portal:
+    environment:
+      NODE_ENV: development
+      VITE_API_URL: http://localhost:${GATEWAY_PORT}
+
+  gateway:
+    environment:
+      NODE_ENV: development
+
+  auth-service:
+    environment:
+      NODE_ENV: development
+
+  user-service:
+    environment:
+      NODE_ENV: development
+
+  payment-service:
+    environment:
+      NODE_ENV: development
+
+  transaction-service:
+    environment:
+      NODE_ENV: development
+
+  ledger-service:
+    environment:
+      NODE_ENV: development
+
+  notification-service:
+    environment:
+      NODE_ENV: development
+
+  reporting-service:
+    environment:
+      NODE_ENV: development
+
+  fraud-detection:
+    environment:
+      NODE_ENV: development
+
+  audit-service:
+    environment:
+      NODE_ENV: development
+
+  postgres:
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+  redis:
+    command: redis-server --appendonly yes
+

@@ -1,4 +1,3 @@
-```yaml
 apiVersion: scheduling.k8s.io/v1
 kind: PriorityClass
 metadata:
@@ -34,4 +33,4 @@ value: 10000
 globalDefault: true
 description: >
   Default priority for CloudPay application workloads.
-```
+

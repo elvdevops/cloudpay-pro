@@ -1,0 +1,35 @@
+{
+  "name": "cloudpay-audit-service",
+  "version": "1.0.0",
+  "description": "Audit logging service for CloudPay Pro",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "test": "jest --runInBand",
+    "test:watch": "jest --watch"
+  },
+  "keywords": [
+    "cloudpay",
+    "audit",
+    "audit-log",
+    "fintech",
+    "microservice"
+  ],
+  "author": "CloudPay Pro",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.16.3",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "jest": "^30.0.5",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.1.4"
+  }
+}

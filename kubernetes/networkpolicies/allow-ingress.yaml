@@ -1,4 +1,4 @@
-```yaml
+
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -69,4 +69,3 @@ spec:
           port: 80
         - protocol: TCP
           port: 443
-```

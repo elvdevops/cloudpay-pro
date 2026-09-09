@@ -1,4 +1,3 @@
-```yaml
 apiVersion: v1
 kind: ResourceQuota
 metadata:
@@ -51,4 +50,3 @@ spec:
     configmaps: "100"
     secrets: "100"
     persistentvolumeclaims: "50"
-```

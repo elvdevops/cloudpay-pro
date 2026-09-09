@@ -1,0 +1,352 @@
+services:
+
+  # ============================================================
+  # FRONTEND
+  # ============================================================
+
+  frontend:
+    build:
+      context: ../services/frontend
+      dockerfile: Dockerfile
+    container_name: cloudpay-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT}:5173:80"
+    depends_on:
+      - gateway
+    networks:
+      - cloudpay-network
+
+  # ============================================================
+  # ADMIN PORTAL
+  # ============================================================
+
+  admin-portal:
+    build:
+      context: ../services/admin-portal
+      dockerfile: Dockerfile
+    container_name: cloudpay-admin-portal
+    restart: unless-stopped
+    ports:
+      - "${ADMIN_PORTAL_PORT}:80"
+    depends_on:
+      - gateway
+    networks:
+      - cloudpay-network
+
+  # ============================================================
+  # API GATEWAY
+  # ============================================================
+
+  gateway:
+    build:
+      context: ../services/gateway
+      dockerfile: Dockerfile
+    container_name: cloudpay-gateway
+    restart: unless-stopped
+    ports:
+      - "${GATEWAY_PORT}:3000"
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      JWT_SECRET: ${JWT_SECRET}
+      PORT: 3000
+      AUTH_SERVICE_URL: http://auth-service:3001
+      USER_SERVICE_URL: http://user-service:3002
+      PAYMENT_SERVICE_URL: http://payment-service:3003
+      TRANSACTION_SERVICE_URL: http://transaction-service:3004
+      LEDGER_SERVICE_URL: http://ledger-service:3005
+      NOTIFICATION_SERVICE_URL: http://notification-service:3006
+      REPORTING_SERVICE_URL: http://reporting-service:3007
+      FRAUD_SERVICE_URL: http://fraud-detection:3008
+      AUDIT_SERVICE_URL: http://audit-service:3009
+    depends_on:
+      - auth-service
+      - user-service
+      - payment-service
+      - transaction-service
+      - ledger-service
+      - notification-service
+      - reporting-service
+      - fraud-detection
+      - audit-service
+    networks:
+      - cloudpay-network
+
+  # ============================================================
+  # AUTH SERVICE
+  # ============================================================
+
+  auth-service:
+    build:
+      context: ../services/auth-service
+      dockerfile: Dockerfile
+    container_name: cloudpay-auth-service
+    restart: unless-stopped
+    ports:
+      - "${AUTH_SERVICE_PORT}:3001"
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      PORT: 3001
+      DATABASE_URL: ${AUTH_DATABASE_URL}
+      REDIS_URL: ${REDIS_URL}
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - cloudpay-network
+
+  # ============================================================
+  # USER SERVICE
+  # ============================================================
+
+  user-service:
+    build:
+      context: ../services/user-service
+      dockerfile: Dockerfile
+    container_name: cloudpay-user-service
+    restart: unless-stopped
+    ports:
+      - "${USER_SERVICE_PORT}:3002"
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      JWT_SECRET: ${JWT_SECRET}
+      PORT: 3002
+      DATABASE_URL: ${USER_DATABASE_URL}
+      REDIS_URL: ${REDIS_URL}
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - cloudpay-network
+
+  # ============================================================
+  # PAYMENT SERVICE
+  # ============================================================
+
+  payment-service:
+    build:
+      context: ../services/payment-service
+      dockerfile: Dockerfile
+    container_name: cloudpay-payment-service
+    restart: unless-stopped
+    ports:
+      - "${PAYMENT_SERVICE_PORT}:3003"
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      PORT: 3003
+      DATABASE_URL: ${PAYMENT_DATABASE_URL}
+      REDIS_URL: ${REDIS_URL}
+      KAFKA_BROKERS: ${KAFKA_BROKERS}
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      - postgres
+      - redis
+      - kafka
+    networks:
+      - cloudpay-network
+
+  # ============================================================
+  # TRANSACTION SERVICE
+  # ============================================================
+
+  transaction-service:
+    build:
+      context: ../services/transaction-service
+      dockerfile: Dockerfile
+    container_name: cloudpay-transaction-service
+    restart: unless-stopped
+    ports:
+      - "${TRANSACTION_SERVICE_PORT}:3004"
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      JWT_SECRET: ${JWT_SECRET}
+      PORT: 3004
+      DATABASE_URL: ${TRANSACTION_DATABASE_URL}
+      KAFKA_BROKERS: ${KAFKA_BROKERS}
+    depends_on:
+      - postgres
+      - kafka
+    networks:
+      - cloudpay-network
+
+  # ============================================================
+  # LEDGER SERVICE
+  # ============================================================
+
+  ledger-service:
+    build:
+      context: ../services/ledger-service
+      dockerfile: Dockerfile
+    container_name: cloudpay-ledger-service
+    restart: unless-stopped
+    ports:
+      - "${LEDGER_SERVICE_PORT}:3005"
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      JWT_SECRET: ${JWT_SECRET}
+      PORT: 3005
+      DATABASE_URL: ${LEDGER_DATABASE_URL}
+      KAFKA_BROKERS: ${KAFKA_BROKERS}
+    depends_on:
+      - postgres
+      - kafka
+    networks:
+      - cloudpay-network
+
+  # ============================================================
+  # NOTIFICATION SERVICE
+  # ============================================================
+
+  notification-service:
+    build:
+      context: ../services/notification-service
+      dockerfile: Dockerfile
+    container_name: cloudpay-notification-service
+    restart: unless-stopped
+    ports:
+      - "${NOTIFICATION_SERVICE_PORT}:3006"
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      JWT_SECRET: ${JWT_SECRET}
+      PORT: 3006
+      DATABASE_URL: ${NOTIFICATION_DATABASE_URL}
+      REDIS_URL: ${REDIS_URL}
+      KAFKA_BROKERS: ${KAFKA_BROKERS}
+    depends_on:
+      - postgres
+      - redis
+      - kafka
+    networks:
+      - cloudpay-network
+
+  # ============================================================
+  # REPORTING SERVICE
+  # ============================================================
+
+  reporting-service:
+    build:
+      context: ../services/reporting-service
+      dockerfile: Dockerfile
+    container_name: cloudpay-reporting-service
+    restart: unless-stopped
+    ports:
+      - "${REPORTING_SERVICE_PORT}:3007"
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      JWT_SECRET: ${JWT_SECRET}
+      PORT: 3007
+      DATABASE_URL: ${REPORTING_DATABASE_URL}
+      KAFKA_BROKERS: ${KAFKA_BROKERS}
+    depends_on:
+      - postgres
+      - kafka
+    networks:
+      - cloudpay-network
+
+  # ============================================================
+  # FRAUD DETECTION
+  # ============================================================
+
+  fraud-detection:
+    build:
+      context: ../services/fraud-detection
+      dockerfile: Dockerfile
+    container_name: cloudpay-fraud-detection
+    restart: unless-stopped
+    ports:
+      - "${FRAUD_SERVICE_PORT}:3008"
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      JWT_SECRET: ${JWT_SECRET}
+      PORT: 3008
+      DATABASE_URL: ${FRAUD_DATABASE_URL}
+      REDIS_URL: ${REDIS_URL}
+      KAFKA_BROKERS: ${KAFKA_BROKERS}
+    depends_on:
+      - postgres
+      - redis
+      - kafka
+    networks:
+      - cloudpay-network
+
+  # ============================================================
+  # AUDIT SERVICE
+  # ============================================================
+
+  audit-service:
+    build:
+      context: ../services/audit-service
+      dockerfile: Dockerfile
+    container_name: cloudpay-audit-service
+    restart: unless-stopped
+    ports:
+      - "${AUDIT_SERVICE_PORT}:3009"
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      JWT_SECRET: ${JWT_SECRET}
+      PORT: 3009
+      DATABASE_URL: ${AUDIT_DATABASE_URL}
+      KAFKA_BROKERS: ${KAFKA_BROKERS}
+    depends_on:
+      - postgres
+      - kafka
+    networks:
+      - cloudpay-network
+
+  # ============================================================
+  # POSTGRESQL
+  # ============================================================
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: cloudpay-postgres
+    restart: unless-stopped
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ../data/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - cloudpay-network
+
+  # ============================================================
+  # REDIS
+  # ============================================================
+
+  redis:
+    image: redis:7-alpine
+    container_name: cloudpay-redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT}:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    networks:
+      - cloudpay-network
+
+# ==============================================================
+# NETWORKS
+# ==============================================================
+
+networks:
+  cloudpay-network:
+    name: cloudpay-network
+    driver: bridge
+
+# ==============================================================
+# VOLUMES
+# ==============================================================
+
+volumes:
+  postgres-data:
+    name: cloudpay-postgres-data
+
+  redis-data:
+    name: cloudpay-redis-data
+

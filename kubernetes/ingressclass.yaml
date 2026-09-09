@@ -1,4 +1,3 @@
-```yaml
 apiVersion: networking.k8s.io/v1
 kind: IngressClass
 metadata:
@@ -7,4 +6,4 @@ metadata:
     app.kubernetes.io/part-of: cloudpay
 spec:
   controller: ingress.k8s.aws/alb
-```
+
