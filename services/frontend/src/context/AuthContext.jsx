@@ -16,7 +16,7 @@ export function AuthProvider({
     useState(() => {
       const stored =
         localStorage.getItem(
-          "cloudpay_user"
+          "generapay_user"
         );
 
       return stored
@@ -27,7 +27,7 @@ export function AuthProvider({
 
   function login(userData) {
     localStorage.setItem(
-      "cloudpay_user",
+      "generapay_user",
       JSON.stringify(userData)
     );
 
@@ -37,11 +37,11 @@ export function AuthProvider({
 
   function logout() {
     localStorage.removeItem(
-      "cloudpay_user"
+      "generapay_user"
     );
 
     localStorage.removeItem(
-      "cloudpay_token"
+      "generapay_token"
     );
 
     setUser(null);

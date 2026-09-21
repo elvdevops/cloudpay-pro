@@ -18,7 +18,7 @@ module.exports = {
     process.env.NODE_ENV || "development",
 
   port:
-    Number(process.env.PORT) || 3010,
+    Number(process.env.PORT) || 3009,
 
   databaseUrl:
     process.env.DATABASE_URL,

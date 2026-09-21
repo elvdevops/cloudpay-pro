@@ -15,7 +15,7 @@ const features = [
   {
     icon: ShieldCheck,
     title: "Secure by Design",
-    text: "Security is built into every layer of the CloudPay platform."
+    text: "Security is built into every layer of the GeneraPay platform."
   },
   {
     icon: Zap,
@@ -57,7 +57,7 @@ export default function Home() {
           </h1>
 
           <p>
-            CloudPay Pro provides modern payment,
+            GeneraPay provides modern payment,
             transaction and financial infrastructure
             designed to help businesses move money
             securely and efficiently.
@@ -78,7 +78,7 @@ export default function Home() {
               to="/about"
               className="btn btn-secondary"
             >
-              Discover CloudPay
+              Discover GeneraPay
             </Link>
 
           </div>
@@ -92,7 +92,7 @@ export default function Home() {
 
             <div className="mini-card-header">
               <span>
-                CloudPay Pro
+                GeneraPay
               </span>
 
               <span>

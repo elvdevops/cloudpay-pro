@@ -1,34 +1,26 @@
 replicaCount: 2
-
 image:
-  repository: cloudpay/notification-service
-  tag: ""
+  repository: elvdevops/generapay-notification-service
+  tag: ''
   pullPolicy: IfNotPresent
-
 serviceAccount:
   create: true
-  name: ""
-
+  name: ''
 podAnnotations: {}
-
 podLabels: {}
-
 podSecurityContext:
   runAsNonRoot: true
   seccompProfile:
     type: RuntimeDefault
-
 securityContext:
   allowPrivilegeEscalation: false
   capabilities:
     drop:
-      - ALL
-
+    - ALL
 service:
   type: ClusterIP
-  port: 8080
-  targetPort: 8080
-
+  port: 3006
+  targetPort: 3006
 resources:
   requests:
     cpu: 100m
@@ -36,22 +28,18 @@ resources:
   limits:
     cpu: 500m
     memory: 512Mi
-
 env: {}
-
 envFrom: []
-
 config:
   LOG_LEVEL: info
-
 health:
   enabled: true
   path: /health
-  port: 8080
+  port: 3006
   initialDelaySeconds: 10
   periodSeconds: 10
   timeoutSeconds: 3
   failureThreshold: 3
-
 networkPolicy:
   enabled: true
+global: {}

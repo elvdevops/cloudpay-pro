@@ -1,5 +1,5 @@
 {
-  "name": "cloudpay-api-gateway",
+  "name": "generapay-api-gateway",
   "version": "1.0.0",
   "description": "API Gateway for CloudPay Pro microservices",
   "main": "src/app.js",
@@ -10,7 +10,7 @@
     "test:watch": "jest --watch"
   },
   "keywords": [
-    "cloudpay",
+    "generapay",
     "api-gateway",
     "microservices",
     "fintech"

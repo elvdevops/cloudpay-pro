@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="footer">
 
       <div>
-        © 2026 CloudPay Pro.
+        © 2026 GeneraPay.
         All rights reserved.
       </div>
 

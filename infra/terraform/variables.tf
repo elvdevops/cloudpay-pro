@@ -5,7 +5,7 @@
 variable "project_name" {
   description = "Name of the project."
   type        = string
-  default     = "cloudpay-pro"
+  default     = "generapay"
 }
 
 variable "environment" {
@@ -297,7 +297,7 @@ variable "master_password" {
 variable "dynamodb_table_name" {
   description = "DynamoDB table name"
   type        = string
-  default     = "cloudpay"
+  default     = "generapay"
 }
 
 variable "dynamodb_hash_key" {

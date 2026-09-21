@@ -15,7 +15,7 @@ const api = axios.create({
 
 api.interceptors.request.use((config) => {
   const token =
-    localStorage.getItem("cloudpay_access_token") ||
+    localStorage.getItem("generapay_access_token") ||
     localStorage.getItem("accessToken");
 
   if (token) {
@@ -29,7 +29,7 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      localStorage.removeItem("cloudpay_access_token");
+      localStorage.removeItem("generapay_access_token");
       localStorage.removeItem("accessToken");
     }
     return Promise.reject(error);

@@ -8,14 +8,14 @@ services:
     build:
       context: ../services/frontend
       dockerfile: Dockerfile
-    container_name: cloudpay-frontend
+    container_name: generapay-frontend
     restart: unless-stopped
     ports:
       - "${FRONTEND_PORT}:80"
     depends_on:
       - gateway
     networks:
-      - cloudpay-network
+      - generapay-network
 
   # ============================================================
   # ADMIN PORTAL
@@ -25,14 +25,14 @@ services:
     build:
       context: ../services/admin-portal
       dockerfile: Dockerfile
-    container_name: cloudpay-admin-portal
+    container_name: generapay-admin-portal
     restart: unless-stopped
     ports:
       - "${ADMIN_PORTAL_PORT}:80"
     depends_on:
       - gateway
     networks:
-      - cloudpay-network
+      - generapay-network
 
   # ============================================================
   # API GATEWAY
@@ -42,7 +42,7 @@ services:
     build:
       context: ../services/gateway
       dockerfile: Dockerfile
-    container_name: cloudpay-gateway
+    container_name: generapay-gateway
     restart: unless-stopped
     ports:
       - "${GATEWAY_PORT}:3000"
@@ -70,7 +70,7 @@ services:
       - fraud-detection
       - audit-service
     networks:
-      - cloudpay-network
+      - generapay-network
 
   # ============================================================
   # AUTH SERVICE
@@ -80,7 +80,7 @@ services:
     build:
       context: ../services/auth-service
       dockerfile: Dockerfile
-    container_name: cloudpay-auth-service
+    container_name: generapay-auth-service
     restart: unless-stopped
     ports:
       - "${AUTH_SERVICE_PORT}:3001"
@@ -94,7 +94,7 @@ services:
       - postgres
       - redis
     networks:
-      - cloudpay-network
+      - generapay-network
 
   # ============================================================
   # USER SERVICE
@@ -104,7 +104,7 @@ services:
     build:
       context: ../services/user-service
       dockerfile: Dockerfile
-    container_name: cloudpay-user-service
+    container_name: generapay-user-service
     restart: unless-stopped
     ports:
       - "${USER_SERVICE_PORT}:3002"
@@ -118,7 +118,7 @@ services:
       - postgres
       - redis
     networks:
-      - cloudpay-network
+      - generapay-network
 
   # ============================================================
   # PAYMENT SERVICE
@@ -128,7 +128,7 @@ services:
     build:
       context: ../services/payment-service
       dockerfile: Dockerfile
-    container_name: cloudpay-payment-service
+    container_name: generapay-payment-service
     restart: unless-stopped
     ports:
       - "${PAYMENT_SERVICE_PORT}:3003"
@@ -144,7 +144,7 @@ services:
       - redis
       - kafka
     networks:
-      - cloudpay-network
+      - generapay-network
 
   # ============================================================
   # TRANSACTION SERVICE
@@ -154,7 +154,7 @@ services:
     build:
       context: ../services/transaction-service
       dockerfile: Dockerfile
-    container_name: cloudpay-transaction-service
+    container_name: generapay-transaction-service
     restart: unless-stopped
     ports:
       - "${TRANSACTION_SERVICE_PORT}:3004"
@@ -168,7 +168,7 @@ services:
       - postgres
       - kafka
     networks:
-      - cloudpay-network
+      - generapay-network
 
   # ============================================================
   # LEDGER SERVICE
@@ -178,7 +178,7 @@ services:
     build:
       context: ../services/ledger-service
       dockerfile: Dockerfile
-    container_name: cloudpay-ledger-service
+    container_name: generapay-ledger-service
     restart: unless-stopped
     ports:
       - "${LEDGER_SERVICE_PORT}:3005"
@@ -192,7 +192,7 @@ services:
       - postgres
       - kafka
     networks:
-      - cloudpay-network
+      - generapay-network
 
   # ============================================================
   # NOTIFICATION SERVICE
@@ -202,7 +202,7 @@ services:
     build:
       context: ../services/notification-service
       dockerfile: Dockerfile
-    container_name: cloudpay-notification-service
+    container_name: generapay-notification-service
     restart: unless-stopped
     ports:
       - "${NOTIFICATION_SERVICE_PORT}:3006"
@@ -218,7 +218,7 @@ services:
       - redis
       - kafka
     networks:
-      - cloudpay-network
+      - generapay-network
 
   # ============================================================
   # REPORTING SERVICE
@@ -228,7 +228,7 @@ services:
     build:
       context: ../services/reporting-service
       dockerfile: Dockerfile
-    container_name: cloudpay-reporting-service
+    container_name: generapay-reporting-service
     restart: unless-stopped
     ports:
       - "${REPORTING_SERVICE_PORT}:3007"
@@ -242,7 +242,7 @@ services:
       - postgres
       - kafka
     networks:
-      - cloudpay-network
+      - generapay-network
 
   # ============================================================
   # FRAUD DETECTION
@@ -252,7 +252,7 @@ services:
     build:
       context: ../services/fraud-detection
       dockerfile: Dockerfile
-    container_name: cloudpay-fraud-detection
+    container_name: generapay-fraud-detection
     restart: unless-stopped
     ports:
       - "${FRAUD_SERVICE_PORT}:3008"
@@ -268,7 +268,7 @@ services:
       - redis
       - kafka
     networks:
-      - cloudpay-network
+      - generapay-network
 
   # ============================================================
   # AUDIT SERVICE
@@ -278,7 +278,7 @@ services:
     build:
       context: ../services/audit-service
       dockerfile: Dockerfile
-    container_name: cloudpay-audit-service
+    container_name: generapay-audit-service
     restart: unless-stopped
     ports:
       - "${AUDIT_SERVICE_PORT}:3009"
@@ -292,7 +292,7 @@ services:
       - postgres
       - kafka
     networks:
-      - cloudpay-network
+      - generapay-network
 
   # ============================================================
   # POSTGRESQL
@@ -300,7 +300,7 @@ services:
 
   postgres:
     image: postgres:16-alpine
-    container_name: cloudpay-postgres
+    container_name: generapay-postgres
     restart: unless-stopped
     ports:
       - "${POSTGRES_PORT}:5432"
@@ -310,9 +310,9 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - postgres-data:/var/lib/postgresql/data
-      - ../data/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ../data/init/01-schemas.sql:/docker-entrypoint-initdb.d/01-schemas.sql:ro
     networks:
-      - cloudpay-network
+      - generapay-network
 
   # ============================================================
   # REDIS
@@ -320,7 +320,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: cloudpay-redis
+    container_name: generapay-redis
     restart: unless-stopped
     ports:
       - "${REDIS_PORT}:6379"
@@ -328,15 +328,15 @@ services:
     volumes:
       - redis-data:/data
     networks:
-      - cloudpay-network
+      - generapay-network
 
 # ==============================================================
 # NETWORKS
 # ==============================================================
 
 networks:
-  cloudpay-network:
-    name: cloudpay-network
+  generapay-network:
+    name: generapay-network
     driver: bridge
 
 # ==============================================================
@@ -345,8 +345,8 @@ networks:
 
 volumes:
   postgres-data:
-    name: cloudpay-postgres-data
+    name: generapay-postgres-data
 
   redis-data:
-    name: cloudpay-redis-data
+    name: generapay-redis-data
 

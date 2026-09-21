@@ -20,6 +20,8 @@ const auditRoutes =
 const {
   errorHandler
 } = require(
+const { metricsMiddleware, metricsHandler } = require('./middleware/metrics.middleware');
+const { requestLogger } = require('./middleware/logger.middleware');
   "./middleware/error.middleware"
 );
 
@@ -54,6 +56,8 @@ app.get(
       environment:
         nodeEnv
     });
+
+app.get('/metrics', metricsHandler);
   }
 );
 

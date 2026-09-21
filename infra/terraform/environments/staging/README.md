@@ -1,4 +1,4 @@
-# CloudPay Pro - Staging Environment
+# GeneraPay - Staging Environment
 
 This directory contains the Terraform configuration for the **staging** environment.
 
@@ -36,7 +36,7 @@ Terraform state is stored in:
 
 Bucket:
 
-cloudpay-pro-terraform-state
+generapay-terraform-state
 
 State Key:
 
@@ -44,7 +44,7 @@ staging/terraform.tfstate
 
 Lock Table:
 
-cloudpay-pro-terraform-locks
+generapay-terraform-locks
 
 ---
 

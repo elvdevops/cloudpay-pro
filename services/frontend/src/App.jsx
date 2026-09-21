@@ -10,6 +10,8 @@ import {
 import MainLayout
   from "./layouts/MainLayout";
 
+import ProtectedRoute from "./components/ProtectedRoute";
+
 import Home
   from "./pages/Home";
 
@@ -54,21 +56,6 @@ export default function App() {
           />
 
           <Route
-            path="dashboard"
-            element={<Dashboard />}
-          />
-
-          <Route
-            path="payments"
-            element={<Payments />}
-          />
-
-          <Route
-            path="transactions"
-            element={<Transactions />}
-          />
-
-          <Route
             path="about"
             element={<About />}
           />
@@ -77,6 +64,23 @@ export default function App() {
             path="ceo"
             element={<CEO />}
           />
+
+          <Route element={<ProtectedRoute />}>
+            <Route
+              path="dashboard"
+              element={<Dashboard />}
+            />
+
+            <Route
+              path="payments"
+              element={<Payments />}
+            />
+
+            <Route
+              path="transactions"
+              element={<Transactions />}
+            />
+          </Route>
 
         </Route>
 

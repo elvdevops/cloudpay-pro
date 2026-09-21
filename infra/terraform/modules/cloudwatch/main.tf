@@ -31,7 +31,7 @@ resource "aws_cloudwatch_log_group" "eks" {
 
 resource "aws_cloudwatch_log_group" "application" {
 
-  name = "/cloudpay/application"
+  name = "/generapay/application"
 
   retention_in_days = var.log_retention_days
 
@@ -41,7 +41,7 @@ resource "aws_cloudwatch_log_group" "application" {
 
 resource "aws_cloudwatch_log_group" "alb" {
 
-  name = "/cloudpay/alb"
+  name = "/generapay/alb"
 
   retention_in_days = var.log_retention_days
 

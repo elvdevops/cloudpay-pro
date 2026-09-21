@@ -1,10 +1,10 @@
-# CloudPay Pro Admin Portal
+# GeneraPay Admin Portal
 
-Administrative web application for the CloudPay Pro platform.
+Administrative web application for the GeneraPay platform.
 
 ## Purpose
 
-The Admin Portal provides authorized CloudPay Pro personnel with operational
+The Admin Portal provides authorized GeneraPay personnel with operational
 visibility and management capabilities across the platform.
 
 ## Planned Capabilities

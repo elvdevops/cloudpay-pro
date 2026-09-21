@@ -11,7 +11,7 @@ export default function Reports() {
     ["Disputes", "24 disputes", "91.7% resolved"],
   ];
   const downloadReport = (name) => {
-    const blob = new Blob([`${name}\nCloudPay Pro report\nPeriod: ${period} days`], { type: "text/plain" });
+    const blob = new Blob([`${name}\nGeneraPay report\nPeriod: ${period} days`], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a"); a.href = url; a.download = `${name.toLowerCase().replace(/\s+/g, "-")}.txt`; a.click(); URL.revokeObjectURL(url);
   };

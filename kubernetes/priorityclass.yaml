@@ -1,36 +1,36 @@
 apiVersion: scheduling.k8s.io/v1
 kind: PriorityClass
 metadata:
-  name: cloudpay-platform-critical
+  name: generapay-platform-critical
   labels:
-    app.kubernetes.io/part-of: cloudpay
+    app.kubernetes.io/part-of: generapay
 value: 1000000
 globalDefault: false
 description: >
-  High-priority workloads required for the CloudPay platform
+  High-priority workloads required for the GeneraPay platform
   to operate correctly.
 
 ---
 apiVersion: scheduling.k8s.io/v1
 kind: PriorityClass
 metadata:
-  name: cloudpay-application-high
+  name: generapay-application-high
   labels:
-    app.kubernetes.io/part-of: cloudpay
+    app.kubernetes.io/part-of: generapay
 value: 100000
 globalDefault: false
 description: >
-  High-priority CloudPay application workloads.
+  High-priority GeneraPay application workloads.
 
 ---
 apiVersion: scheduling.k8s.io/v1
 kind: PriorityClass
 metadata:
-  name: cloudpay-application-normal
+  name: generapay-application-normal
   labels:
-    app.kubernetes.io/part-of: cloudpay
+    app.kubernetes.io/part-of: generapay
 value: 10000
 globalDefault: true
 description: >
-  Default priority for CloudPay application workloads.
+  Default priority for GeneraPay application workloads.
 

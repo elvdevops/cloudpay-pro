@@ -3,7 +3,7 @@ import { Check, Info, AlertTriangle } from "lucide-react";
 
 const initial = [
   { id: 1, title: "Fraud review required", message: "A high-risk transaction needs manual review.", time: "10 minutes ago", type: "warning", read: false },
-  { id: 2, title: "System operational", message: "All core CloudPay services are healthy.", time: "1 hour ago", type: "info", read: true },
+  { id: 2, title: "System operational", message: "All core GeneraPay services are healthy.", time: "1 hour ago", type: "info", read: true },
   { id: 3, title: "Report generated", message: "Your latest transaction report is ready.", time: "3 hours ago", type: "success", read: true },
 ];
 

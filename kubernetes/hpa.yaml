@@ -2,9 +2,9 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: gateway-hpa
-  namespace: cloudpay-dev
+  namespace: generapay-dev
   labels:
-    app.kubernetes.io/part-of: cloudpay
+    app.kubernetes.io/part-of: generapay
     app.kubernetes.io/component: gateway
 spec:
   scaleTargetRef:
@@ -55,9 +55,9 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: auth-service-hpa
-  namespace: cloudpay-dev
+  namespace: generapay-dev
   labels:
-    app.kubernetes.io/part-of: cloudpay
+    app.kubernetes.io/part-of: generapay
     app.kubernetes.io/component: auth-service
 spec:
   scaleTargetRef:
@@ -103,9 +103,9 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: payment-service-hpa
-  namespace: cloudpay-dev
+  namespace: generapay-dev
   labels:
-    app.kubernetes.io/part-of: cloudpay
+    app.kubernetes.io/part-of: generapay
     app.kubernetes.io/component: payment-service
 spec:
   scaleTargetRef:
@@ -156,9 +156,9 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: transaction-service-hpa
-  namespace: cloudpay-dev
+  namespace: generapay-dev
   labels:
-    app.kubernetes.io/part-of: cloudpay
+    app.kubernetes.io/part-of: generapay
     app.kubernetes.io/component: transaction-service
 spec:
   scaleTargetRef:

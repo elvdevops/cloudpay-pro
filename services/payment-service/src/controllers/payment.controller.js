@@ -118,7 +118,8 @@ async function updatePaymentStatus(
       await paymentService
         .updatePaymentStatus(
           req.params.id,
-          status
+          status,
+          req.user.sub
         );
 
     return res.status(200).json({

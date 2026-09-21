@@ -20,7 +20,7 @@ api.interceptors.request.use(
   config => {
     const token =
       localStorage.getItem(
-        "cloudpay_token"
+        "generapay_token"
       );
 
     if (token) {
@@ -42,7 +42,7 @@ api.interceptors.response.use(
       error.response?.status === 401
     ) {
       localStorage.removeItem(
-        "cloudpay_token"
+        "generapay_token"
       );
     }
 

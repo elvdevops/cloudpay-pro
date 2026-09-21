@@ -1,4 +1,4 @@
-# CloudPay Pro - Notification Service
+# GeneraPay - Notification Service
 
 The notification service is responsible for delivering user notifications across supported communication channels.
 
@@ -22,7 +22,7 @@ Payment Service
       |
 Transaction Service
       |
-Other CloudPay Services
+Other GeneraPay Services
       |
       v
 Notification Service

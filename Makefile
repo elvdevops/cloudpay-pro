@@ -1,14 +1,14 @@
 ##################################################
-# CloudPay Pro Makefile
+# GeneraPay Makefile
 ##################################################
 
-TF_DIR=infrastructure/terraform
+TF_DIR=infra/terraform
 
 .PHONY: help
 
 help:
-	@echo "CloudPay Pro Commands"
-	@echo "====================="
+	@echo "GeneraPay Commands"
+	@echo "=================="
 	@echo "make init"
 	@echo "make fmt"
 	@echo "make validate"

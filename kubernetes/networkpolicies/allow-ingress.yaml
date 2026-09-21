@@ -3,10 +3,10 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: allow-ingress-controller
-  namespace: cloudpay-dev
+  namespace: generapay-dev
   labels:
-    app.kubernetes.io/part-of: cloudpay
-    security.cloudpay.io/policy: allow-ingress
+    app.kubernetes.io/part-of: generapay
+    security.generapay.io/policy: allow-ingress
 spec:
   podSelector: {}
   policyTypes:
@@ -27,10 +27,10 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: allow-ingress-controller
-  namespace: cloudpay-staging
+  namespace: generapay-staging
   labels:
-    app.kubernetes.io/part-of: cloudpay
-    security.cloudpay.io/policy: allow-ingress
+    app.kubernetes.io/part-of: generapay
+    security.generapay.io/policy: allow-ingress
 spec:
   podSelector: {}
   policyTypes:
@@ -51,10 +51,10 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: allow-ingress-controller
-  namespace: cloudpay-prod
+  namespace: generapay-prod
   labels:
-    app.kubernetes.io/part-of: cloudpay
-    security.cloudpay.io/policy: allow-ingress
+    app.kubernetes.io/part-of: generapay
+    security.generapay.io/policy: allow-ingress
 spec:
   podSelector: {}
   policyTypes:

@@ -1,13 +1,13 @@
 apiVersion: v2
 name: fraud-detection
-description: CloudPay Fraud Detection Helm subchart
+description: GeneraPay Fraud Detection Helm subchart
 type: application
 version: 0.1.0
 appVersion: "1.0.0"
 keywords:
-  - cloudpay
+  - generapay
   - fintech
   - kubernetes
   - fraud-detection
 maintainers:
-  - name: CloudPay DevOps Team
+  - name: GeneraPay DevOps Team

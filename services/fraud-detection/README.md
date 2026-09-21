@@ -1,4 +1,4 @@
-# CloudPay Pro - Fraud Detection Service
+# GeneraPay - Fraud Detection Service
 
 The Fraud Detection Service evaluates transactions and produces a risk score, risk level, and fraud decision.
 

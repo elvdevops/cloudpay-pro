@@ -7,15 +7,22 @@ const {
   authenticate
 } = require("../middleware/auth.middleware");
 
+const {
+  loginLimiter,
+  registerLimiter
+} = require("../middleware/rate-limit.middleware");
+
 const router = express.Router();
 
 router.post(
   "/register",
+  registerLimiter,
   authController.register
 );
 
 router.post(
   "/login",
+  loginLimiter,
   authController.login
 );
 

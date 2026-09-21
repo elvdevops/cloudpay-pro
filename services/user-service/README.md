@@ -1,6 +1,6 @@
-# CloudPay Pro - User Service
+# GeneraPay - User Service
 
-User profile and account management microservice for CloudPay Pro.
+User profile and account management microservice for GeneraPay.
 
 ## Responsibilities
 
@@ -16,7 +16,7 @@ The user service is responsible for:
 
 ## Authentication
 
-The service expects a JWT issued by the CloudPay authentication service.
+The service expects a JWT issued by the GeneraPay authentication service.
 
 JWTs are supplied through:
 

@@ -19,7 +19,7 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project     = "cloudpay-pro"
+      Project     = "generapay"
       Environment = "bootstrap"
       ManagedBy   = "Terraform"
       Owner       = "DevOps"

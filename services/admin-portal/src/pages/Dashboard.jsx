@@ -19,7 +19,7 @@ export default function Dashboard() {
       <div className="page-header">
         <div>
           <h1>Dashboard</h1>
-          <p>Overview of CloudPay Pro operations and platform activity.</p>
+          <p>Overview of GeneraPay operations and platform activity.</p>
         </div>
       </div>
 

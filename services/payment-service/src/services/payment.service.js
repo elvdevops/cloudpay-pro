@@ -3,6 +3,7 @@ const { v4: uuidv4 } =
 
 const paymentRepository =
   require("../repositories/payment.repository");
+const { publishPaymentCreated } = require('../messaging/kafka.producer');
 
 const ALLOWED_CURRENCIES = [
   "NGN",
@@ -105,6 +106,9 @@ async function createPayment({
         idempotencyKey
       });
 
+  // Fire-and-forget — don't let Kafka failure block payment creation
+  publishPaymentCreated(payment).catch(err => console.error('[payment-service] Kafka publish error:', err.message));
+
   return {
     payment,
     duplicate: false
@@ -181,7 +185,8 @@ async function getPaymentByReference(
 
 async function updatePaymentStatus(
   paymentId,
-  status
+  status,
+  userId
 ) {
   if (
     !ALLOWED_STATUSES.includes(
@@ -201,7 +206,8 @@ async function updatePaymentStatus(
     await paymentRepository
       .updateStatus(
         paymentId,
-        status
+        status,
+        userId
       );
 
   if (!payment) {

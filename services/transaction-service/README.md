@@ -1,6 +1,6 @@
-# CloudPay Pro - Transaction Service
+# GeneraPay - Transaction Service
 
-Transaction processing microservice for CloudPay Pro.
+Transaction processing microservice for GeneraPay.
 
 ## Responsibilities
 

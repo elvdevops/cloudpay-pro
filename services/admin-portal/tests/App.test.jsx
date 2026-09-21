@@ -16,11 +16,11 @@ import {
 import App from "../src/App";
 
 describe(
-  "CloudPay Pro Admin Portal",
+  "GeneraPay Admin Portal",
   () => {
 
     test(
-      "renders CloudPay Pro Admin",
+      "renders GeneraPay Admin",
       () => {
 
         render(
@@ -31,7 +31,7 @@ describe(
 
         expect(
           screen.getByText(
-            /CloudPay Pro Admin/i
+            /GeneraPay Admin/i
           )
         ).toBeInTheDocument();
 

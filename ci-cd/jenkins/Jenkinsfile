@@ -1,0 +1,82 @@
+pipeline {
+  agent { label 'docker' }
+
+  environment {
+    AWS_REGION      = 'us-east-1'
+    ECR_REGISTRY    = '300042230284.dkr.ecr.us-east-1.amazonaws.com'
+    EKS_CLUSTER_DEV = 'generapay-dev'
+    HELM_CHART      = 'charts/generapay'
+  }
+
+  stages {
+
+    stage('Checkout') {
+      steps { checkout scm }
+    }
+
+    stage('Test') {
+      parallel {
+        stage('gateway')              { steps { sh 'cd services/gateway && npm ci && npm test' } }
+        stage('auth-service')         { steps { sh 'cd services/auth-service && npm ci && npm test' } }
+        stage('user-service')         { steps { sh 'cd services/user-service && npm ci && npm test' } }
+        stage('payment-service')      { steps { sh 'cd services/payment-service && npm ci && npm test' } }
+        stage('transaction-service')  { steps { sh 'cd services/transaction-service && npm ci && npm test' } }
+        stage('ledger-service')       { steps { sh 'cd services/ledger-service && npm ci && npm test' } }
+        stage('notification-service') { steps { sh 'cd services/notification-service && npm ci && npm test' } }
+        stage('reporting-service')    { steps { sh 'cd services/reporting-service && npm ci && npm test' } }
+        stage('fraud-detection')      { steps { sh 'cd services/fraud-detection && npm ci && npm test' } }
+        stage('audit-service')        { steps { sh 'cd services/audit-service && npm ci && npm test' } }
+      }
+    }
+
+    stage('Build & Scan') {
+      when { branch 'main' }
+      steps {
+        script {
+          def services = [
+            'gateway', 'auth-service', 'user-service', 'payment-service',
+            'transaction-service', 'ledger-service', 'notification-service',
+            'reporting-service', 'fraud-detection', 'audit-service',
+            'frontend', 'admin-portal'
+          ]
+          services.each { svc ->
+            def image = "${ECR_REGISTRY}/generapay-${svc}:${env.GIT_COMMIT}"
+            sh "docker build -t ${image} services/${svc}"
+            sh "trivy image --exit-code 1 --severity CRITICAL,HIGH ${image}"
+            sh "docker push ${image}"
+          }
+        }
+      }
+    }
+
+    stage('Deploy Dev') {
+      when { branch 'main' }
+      steps {
+        withAWS(credentials: 'aws-generapay-cicd', region: AWS_REGION) {
+          sh "aws eks update-kubeconfig --name ${EKS_CLUSTER_DEV} --region ${AWS_REGION}"
+          sh """
+            helm upgrade generapay ${HELM_CHART} \\
+              --install \\
+              --namespace generapay-dev \\
+              --values ${HELM_CHART}/values.yaml \\
+              --values ${HELM_CHART}/values-dev.yaml \\
+              --set global.image.tag=${env.GIT_COMMIT} \\
+              --set global.image.registry=${ECR_REGISTRY} \\
+              --atomic --timeout 10m
+          """
+        }
+      }
+    }
+
+    stage('Smoke Test') {
+      when { branch 'main' }
+      steps { sh 'bash scripts/smoke-test.sh https://dev-api.generapay.example.com' }
+    }
+  }
+
+  post {
+    failure {
+      sh 'helm rollback generapay 0 --namespace generapay-dev || true'
+    }
+  }
+}

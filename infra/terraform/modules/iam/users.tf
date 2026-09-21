@@ -52,15 +52,7 @@ resource "aws_iam_user" "ci_cd" {
 # CI/CD Policy
 ###############################################################
 
-resource "aws_iam_user_policy_attachment" "ci_cd_poweruser" {
-
-  count = var.create_ci_cd_user ? 1 : 0
-
-  user = aws_iam_user.ci_cd[0].name
-
-  policy_arn = "arn:${data.aws_partition.current.partition}:iam::aws:policy/PowerUserAccess"
-
-}
+# PowerUserAccess has been replaced by the scoped policy in cicd-policy.tf
 
 ###############################################################
 # Optional Console Login

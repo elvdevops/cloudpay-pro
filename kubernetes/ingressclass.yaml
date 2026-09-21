@@ -3,7 +3,7 @@ kind: IngressClass
 metadata:
   name: alb
   labels:
-    app.kubernetes.io/part-of: cloudpay
+    app.kubernetes.io/part-of: generapay
 spec:
   controller: ingress.k8s.aws/alb
 

@@ -1,0 +1,53 @@
+# OpenTelemetry Collector configuration for GeneraPay
+# Receives traces from services, exports to Tempo (or Jaeger)
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  batch:
+    timeout: 1s
+    send_batch_size: 1024
+  memory_limiter:
+    limit_mib: 512
+    spike_limit_mib: 128
+    check_interval: 5s
+  resource:
+    attributes:
+      - key: environment
+        value: ${env:NODE_ENV}
+        action: upsert
+
+exporters:
+  # Tempo (production)
+  otlp/tempo:
+    endpoint: tempo:4317
+    tls:
+      insecure: true
+
+  # Debug (development)
+  debug:
+    verbosity: normal
+
+  # Prometheus (expose traces as metrics)
+  prometheus:
+    endpoint: 0.0.0.0:8889
+
+service:
+  pipelines:
+    traces:
+      receivers:  [otlp]
+      processors: [memory_limiter, batch, resource]
+      exporters:  [otlp/tempo, debug]
+    metrics:
+      receivers:  [otlp]
+      processors: [memory_limiter, batch]
+      exporters:  [prometheus]
+  telemetry:
+    logs:
+      level: warn

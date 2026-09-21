@@ -2,7 +2,7 @@ export default function Footer() {
   return (
     <footer className="admin-footer">
       <span>
-        © {new Date().getFullYear()} CloudPay Pro
+        © {new Date().getFullYear()} GeneraPay
       </span>
 
       <span>

@@ -1,7 +1,7 @@
 {
-  "name": "cloudpay-payment-service",
+  "name": "generapay-payment-service",
   "version": "1.0.0",
-  "description": "Payment processing service for CloudPay Pro",
+  "description": "Payment processing service for GeneraPay",
   "main": "src/app.js",
   "scripts": {
     "start": "node src/app.js",
@@ -10,13 +10,13 @@
     "test:watch": "jest --watch"
   },
   "keywords": [
-    "cloudpay",
+    "generapay",
     "payment-service",
     "payments",
     "fintech",
     "microservice"
   ],
-  "author": "CloudPay Pro",
+  "author": "GeneraPay",
   "license": "MIT",
   "dependencies": {
     "cors": "^2.8.5",
@@ -25,7 +25,11 @@
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
     "pg": "^8.16.3",
-    "uuid": "^11.1.0"
+    "uuid": "^11.1.0",
+    "kafkajs": "^2.2.4",
+    "prom-client": "^15.1.3",
+    "pino": "^9.4.0",
+    "pino-pretty": "^11.3.0"
   },
   "devDependencies": {
     "jest": "^30.0.5",

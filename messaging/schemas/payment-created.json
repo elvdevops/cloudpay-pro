@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PaymentCreated",
+  "description": "Event emitted when a payment is created in payment-service",
+  "type": "object",
+  "required": ["eventId", "eventType", "version", "timestamp", "payload"],
+  "properties": {
+    "eventId":    { "type": "string", "format": "uuid" },
+    "eventType":  { "type": "string", "const": "payment.created" },
+    "version":    { "type": "string", "const": "1.0" },
+    "timestamp":  { "type": "string", "format": "date-time" },
+    "payload": {
+      "type": "object",
+      "required": ["paymentId", "paymentReference", "userId", "amount", "currency", "status"],
+      "properties": {
+        "paymentId":        { "type": "string", "format": "uuid" },
+        "paymentReference": { "type": "string" },
+        "userId":           { "type": "string", "format": "uuid" },
+        "amount":           { "type": "string", "description": "Decimal string, e.g. '100.00'" },
+        "currency":         { "type": "string", "minLength": 3, "maxLength": 3 },
+        "paymentMethod":    { "type": "string" },
+        "status":           { "type": "string", "enum": ["PENDING"] }
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 replicaCount: 1
 
 image:
-  repository: cloudpay/platform
+  repository: generapay/platform
   tag: ""
   pullPolicy: IfNotPresent
 

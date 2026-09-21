@@ -148,7 +148,8 @@ async function updateTransactionStatus(
       await transactionService
         .updateTransactionStatus(
           req.params.id,
-          status.toUpperCase()
+          status.toUpperCase(),
+          req.user.sub
         );
 
     return res.status(200).json({

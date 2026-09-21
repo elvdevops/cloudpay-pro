@@ -13,10 +13,14 @@ const userRoutes =
 const {
   errorHandler
 } = require("./middleware/error.middleware");
+const { metricsMiddleware, metricsHandler } = require('./middleware/metrics.middleware');
+const { requestLogger } = require('./middleware/logger.middleware');
 
 const app = express();
 
 app.use(helmet());
+app.use(requestLogger);
+app.use(metricsMiddleware);
 app.use(cors());
 app.use(express.json());
 
@@ -26,6 +30,8 @@ app.get("/health", (req, res) => {
     service: "user-service",
     environment: nodeEnv
   });
+
+app.get('/metrics', metricsHandler);
 });
 
 app.use(

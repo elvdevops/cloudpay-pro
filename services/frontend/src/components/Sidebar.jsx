@@ -119,7 +119,7 @@ export default function Sidebar({
           onClick={onClose}
         >
           <Info size={20} />
-          <span>About CloudPay</span>
+          <span>About GeneraPay</span>
         </NavLink>
 
       </nav>

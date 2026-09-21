@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: generapay
+  namespace: argocd
+spec:
+  description: GeneraPay fintech platform
+  sourceRepos:
+    - https://github.com/elvdevops/generapay.git
+    - https://charts.bitnami.com/bitnami
+    - https://aws.github.io/eks-charts
+  destinations:
+    - namespace: generapay-dev
+      server: https://kubernetes.default.svc
+    - namespace: generapay-staging
+      server: https://kubernetes.default.svc
+    - namespace: generapay-prod
+      server: https://kubernetes.default.svc
+    - namespace: argocd
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: ''
+      kind: Namespace
+  namespaceResourceWhitelist:
+    - group: '*'
+      kind: '*'
+  orphanedResources:
+    warn: true

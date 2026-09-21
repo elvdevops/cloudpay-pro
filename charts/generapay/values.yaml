@@ -1,0 +1,306 @@
+global:
+  projectName: generapay
+  environment: dev
+  image:
+    # registry: Set to your ECR registry prefix for production.
+    # Format: <aws_account_id>.dkr.ecr.<region>.amazonaws.com
+    # Example: 300042230284.dkr.ecr.us-east-1.amazonaws.com
+    # Leave empty to use Docker Hub (local dev only).
+    registry: ''
+    pullPolicy: IfNotPresent
+    tag: latest  # IMPORTANT: override per-environment; never use 'latest' in production
+  imagePullSecrets: []
+  serviceAccount:
+    create: true
+    name: ''
+  commonLabels:
+    app.kubernetes.io/part-of: generapay
+    app.kubernetes.io/managed-by: Helm
+  securityContext:
+    runAsNonRoot: true
+    allowPrivilegeEscalation: false
+  podSecurityContext:
+    seccompProfile:
+      type: RuntimeDefault
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 75
+  pdb:
+    enabled: true
+    minAvailable: 1
+  networkPolicy:
+    enabled: true
+  monitoring:
+    enabled: true
+    metricsPort: 8080
+  secrets:
+    existingSecret: generapay-runtime-secrets
+  config:
+    logLevel: info
+frontend:
+  enabled: true
+  replicaCount: 2
+  image:
+    repository: elvdevops/generapay-frontend
+    tag: ''
+  service:
+    type: ClusterIP
+    port: 80
+    targetPort: 80
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 75
+  pdb:
+    enabled: true
+    minAvailable: 1
+adminPortal:
+  enabled: false
+  replicaCount: 2
+  image:
+    repository: elvdevops/generapay-admin-portal
+    tag: ''
+  service:
+    type: ClusterIP
+    port: 80
+    targetPort: 80
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 75
+  pdb:
+    enabled: true
+    minAvailable: 1
+gateway:
+  enabled: true
+  replicaCount: 2
+  image:
+    repository: elvdevops/generapay-gateway
+    tag: ''
+  service:
+    type: ClusterIP
+    port: 3000
+    targetPort: 3000
+  env: {}
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 75
+  pdb:
+    enabled: true
+    minAvailable: 1
+authService:
+  enabled: true
+  replicaCount: 2
+  image:
+    repository: elvdevops/generapay-auth-service
+    tag: ''
+  service:
+    type: ClusterIP
+    port: 3001
+    targetPort: 3001
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 75
+  pdb:
+    enabled: true
+    minAvailable: 1
+userService:
+  enabled: true
+  replicaCount: 2
+  image:
+    repository: elvdevops/generapay-user-service
+    tag: ''
+  service:
+    type: ClusterIP
+    port: 3002
+    targetPort: 3002
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 75
+  pdb:
+    enabled: true
+    minAvailable: 1
+paymentService:
+  enabled: true
+  replicaCount: 2
+  image:
+    repository: elvdevops/generapay-payment-service
+    tag: ''
+  service:
+    type: ClusterIP
+    port: 3003
+    targetPort: 3003
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 75
+  pdb:
+    enabled: true
+    minAvailable: 1
+transactionService:
+  enabled: true
+  replicaCount: 2
+  image:
+    repository: elvdevops/generapay-transaction-service
+    tag: ''
+  service:
+    type: ClusterIP
+    port: 3004
+    targetPort: 3004
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 75
+  pdb:
+    enabled: true
+    minAvailable: 1
+ledgerService:
+  enabled: true
+  replicaCount: 2
+  image:
+    repository: elvdevops/generapay-ledger-service
+    tag: ''
+  service:
+    type: ClusterIP
+    port: 3005
+    targetPort: 3005
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 75
+  pdb:
+    enabled: true
+    minAvailable: 1
+notificationService:
+  enabled: true
+  replicaCount: 2
+  image:
+    repository: elvdevops/generapay-notification-service
+    tag: ''
+  service:
+    type: ClusterIP
+    port: 3006
+    targetPort: 3006
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 75
+  pdb:
+    enabled: true
+    minAvailable: 1
+reportingService:
+  enabled: true
+  replicaCount: 2
+  image:
+    repository: elvdevops/generapay-reporting-service
+    tag: ''
+  service:
+    type: ClusterIP
+    port: 3007
+    targetPort: 3007
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 75
+  pdb:
+    enabled: true
+    minAvailable: 1
+fraudDetection:
+  enabled: true
+  replicaCount: 2
+  image:
+    repository: elvdevops/generapay-fraud-detection
+    tag: ''
+  service:
+    type: ClusterIP
+    port: 3008
+    targetPort: 3008
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 75
+  pdb:
+    enabled: true
+    minAvailable: 1
+auditService:
+  enabled: true
+  replicaCount: 2
+  image:
+    repository: elvdevops/generapay-audit-service
+    tag: ''
+  service:
+    type: ClusterIP
+    port: 3009
+    targetPort: 3009
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 75
+  pdb:
+    enabled: true
+    minAvailable: 1
+platform:
+  enabled: false
+  monitoring:
+    enabled: false
+  ingressController:
+    enabled: false
+  externalDNS:
+    enabled: false
+  clusterAutoscaler:
+    enabled: false
+ingress:
+  enabled: true
+  className: alb
+  scheme: internet-facing
+  targetType: ip
+  groupName: generapay
+  certificateArn: ''
+  sslRedirect: '443'
+  healthcheckPath: /health
+  frontend:
+    host: ''
+    path: /
+  gateway:
+    host: ''
+    path: /api
+  adminPortal:
+    host: ''
+    path: /

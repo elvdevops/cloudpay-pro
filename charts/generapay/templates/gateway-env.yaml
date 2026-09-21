@@ -1,0 +1,18 @@
+{{- if .Values.gateway.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-gateway-env
+  labels:
+    {{- include "generapay.labels" . | nindent 4 }}
+data:
+  AUTH_SERVICE_URL: "http://{{ .Release.Name }}-auth-service:3001"
+  USER_SERVICE_URL: "http://{{ .Release.Name }}-user-service:3002"
+  PAYMENT_SERVICE_URL: "http://{{ .Release.Name }}-payment-service:3003"
+  TRANSACTION_SERVICE_URL: "http://{{ .Release.Name }}-transaction-service:3004"
+  LEDGER_SERVICE_URL: "http://{{ .Release.Name }}-ledger-service:3005"
+  NOTIFICATION_SERVICE_URL: "http://{{ .Release.Name }}-notification-service:3006"
+  REPORTING_SERVICE_URL: "http://{{ .Release.Name }}-reporting-service:3007"
+  FRAUD_SERVICE_URL: "http://{{ .Release.Name }}-fraud-detection:3008"
+  AUDIT_SERVICE_URL: "http://{{ .Release.Name }}-audit-service:3009"
+{{- end }}

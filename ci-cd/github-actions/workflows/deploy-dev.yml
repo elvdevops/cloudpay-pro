@@ -1,0 +1,54 @@
+name: Deploy to Dev
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    environment: dev
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::300042230284:role/generapay-github-actions
+          aws-region: us-east-1
+
+      - name: Update kubeconfig
+        run: aws eks update-kubeconfig --name generapay-dev --region us-east-1
+
+      - name: Setup Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: '3.16.0'
+
+      - name: Deploy via Helm
+        run: |
+          helm upgrade generapay charts/generapay \
+            --install \
+            --namespace generapay-dev \
+            --create-namespace \
+            --values charts/generapay/values.yaml \
+            --values charts/generapay/values-dev.yaml \
+            --set global.image.tag=${{ github.sha }} \
+            --set global.image.registry=300042230284.dkr.ecr.us-east-1.amazonaws.com \
+            --atomic \
+            --timeout 10m \
+            --wait
+
+      - name: Smoke test
+        run: bash scripts/smoke-test.sh https://dev-api.generapay.example.com
+
+      - name: Rollback on failure
+        if: failure()
+        run: helm rollback generapay 0 --namespace generapay-dev

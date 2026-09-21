@@ -1,0 +1,98 @@
+global:
+  image:
+    # TODO: Set to ECR registry from Terraform output: aws_ecr_repository.<name>.repository_url prefix
+    # Format: 300042230284.dkr.ecr.us-east-1.amazonaws.com
+    registry: ''
+    tag: ''  # TODO: set to git SHA or release tag in CI/CD
+  environment: dev
+  image:
+    pullPolicy: IfNotPresent
+    tag: dev
+  config:
+    logLevel: debug
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  autoscaling:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 3
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 75
+  pdb:
+    enabled: false
+  monitoring:
+    enabled: true
+    metricsPort: 8080
+  secrets:
+    existingSecret: generapay-runtime-secrets
+frontend:
+  replicaCount: 1
+  image:
+    tag: dev
+adminPortal:
+  enabled: false
+gateway:
+  replicaCount: 1
+  image:
+    tag: dev
+authService:
+  replicaCount: 1
+  image:
+    tag: dev
+userService:
+  replicaCount: 1
+  image:
+    tag: dev
+paymentService:
+  replicaCount: 1
+  image:
+    tag: dev
+transactionService:
+  replicaCount: 1
+  image:
+    tag: dev
+ledgerService:
+  replicaCount: 1
+  image:
+    tag: dev
+notificationService:
+  replicaCount: 1
+  image:
+    tag: dev
+reportingService:
+  replicaCount: 1
+  image:
+    tag: dev
+fraudDetection:
+  replicaCount: 1
+  image:
+    tag: dev
+auditService:
+  replicaCount: 1
+  image:
+    tag: dev
+platform:
+  enabled: false
+ingress:
+  enabled: true
+  className: alb
+  scheme: internet-facing
+  targetType: ip
+  groupName: generapay
+  certificateArn: ''
+  sslRedirect: '443'
+  healthcheckPath: /health
+  frontend:
+    host: dev.generapay.example.com
+    path: /
+  gateway:
+    host: dev.generapay.example.com
+    path: /api
+  adminPortal:
+    host: ''
+    path: /

@@ -1,0 +1,38 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: disallow-latest-tag
+  annotations:
+    policies.kyverno.io/title: Disallow Latest Tag
+    policies.kyverno.io/severity: high
+    policies.kyverno.io/description: >-
+      Requiring image tags and disallowing 'latest' helps ensure images
+      are pinned to specific versions for reproducibility.
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: require-image-tag
+      match:
+        any:
+          - resources:
+              kinds: [Pod]
+              namespaces: [generapay-dev, generapay-staging, generapay-prod]
+      validate:
+        message: "An image tag is required. Use a specific version, not 'latest'."
+        pattern:
+          spec:
+            containers:
+              - image: "*:*"
+    - name: disallow-latest-tag
+      match:
+        any:
+          - resources:
+              kinds: [Pod]
+              namespaces: [generapay-staging, generapay-prod]
+      validate:
+        message: "Image tag 'latest' is not allowed in staging or production."
+        pattern:
+          spec:
+            containers:
+              - image: "!*:latest"

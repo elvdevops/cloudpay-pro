@@ -49,7 +49,7 @@ export default function Navbar({
           </span>
 
           <span>
-            CloudPay
+            GeneraPay
             <strong> Pro</strong>
           </span>
         </Link>

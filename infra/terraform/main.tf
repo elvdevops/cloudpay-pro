@@ -59,17 +59,27 @@ module "ecr" {
 
     "frontend",
 
+    "admin-portal",
+
+    "gateway",
+
     "auth-service",
+
+    "user-service",
 
     "payment-service",
 
-    "wallet-service",
+    "transaction-service",
+
+    "ledger-service",
 
     "notification-service",
 
-    "transaction-service",
+    "reporting-service",
 
-    "fraud-service"
+    "fraud-detection",
+
+    "audit-service"
 
   ]
 

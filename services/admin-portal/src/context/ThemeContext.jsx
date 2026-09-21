@@ -10,14 +10,14 @@ const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(
-    localStorage.getItem("cloudpay-admin-theme") || "light"
+    localStorage.getItem("generapay-admin-theme") || "light"
   );
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
 
     localStorage.setItem(
-      "cloudpay-admin-theme",
+      "generapay-admin-theme",
       theme
     );
   }, [theme]);

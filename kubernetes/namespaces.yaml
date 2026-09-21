@@ -1,38 +1,38 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: cloudpay-system
+  name: generapay-system
   labels:
-    app.kubernetes.io/part-of: cloudpay
+    app.kubernetes.io/part-of: generapay
     environment: platform
-    name: cloudpay-system
+    name: generapay-system
 
 ---
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: cloudpay-dev
+  name: generapay-dev
   labels:
-    app.kubernetes.io/part-of: cloudpay
+    app.kubernetes.io/part-of: generapay
     environment: dev
-    name: cloudpay-dev
+    name: generapay-dev
 
 ---
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: cloudpay-staging
+  name: generapay-staging
   labels:
-    app.kubernetes.io/part-of: cloudpay
+    app.kubernetes.io/part-of: generapay
     environment: staging
-    name: cloudpay-staging
+    name: generapay-staging
 
 ---
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: cloudpay-prod
+  name: generapay-prod
   labels:
-    app.kubernetes.io/part-of: cloudpay
+    app.kubernetes.io/part-of: generapay
     environment: prod
-    name: cloudpay-prod
+    name: generapay-prod

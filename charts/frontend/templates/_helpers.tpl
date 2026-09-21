@@ -24,7 +24,7 @@ helm.sh/chart: {{ include "frontend.chart" . }}
 app.kubernetes.io/name: {{ include "frontend.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
-app.kubernetes.io/part-of: cloudpay
+app.kubernetes.io/part-of: generapay
 {{- end }}
 
 {{/*

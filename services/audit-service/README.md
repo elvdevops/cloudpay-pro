@@ -1,6 +1,6 @@
-# CloudPay Pro - Audit Service
+# GeneraPay - Audit Service
 
-The Audit Service records security, authentication, payment, transaction, fraud, administrative, and system events across CloudPay Pro.
+The Audit Service records security, authentication, payment, transaction, fraud, administrative, and system events across GeneraPay.
 
 ## Responsibilities
 
@@ -48,7 +48,7 @@ Supported event types:
 ## Architecture
 
 ```text
-CloudPay Services
+GeneraPay Services
        |
        |
        v

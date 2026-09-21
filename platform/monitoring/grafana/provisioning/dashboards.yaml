@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: generapay
+    folder: GeneraPay
+    type: file
+    disableDeletion: false
+    editable: true
+    updateIntervalSeconds: 30
+    options:
+      path: /etc/grafana/dashboards

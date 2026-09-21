@@ -13,4 +13,4 @@ systemctl enable amazon-cloudwatch-agent
 
 systemctl start amazon-cloudwatch-agent
 
-echo "CloudPay Bastion Ready" > /etc/motd
+echo "GeneraPay Bastion Ready" > /etc/motd

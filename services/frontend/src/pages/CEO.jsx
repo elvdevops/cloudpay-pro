@@ -19,7 +19,7 @@ export default function CEO() {
               <span>
                 <img
                   src="/images/ceo.jpeg"
-                  alt="CloudPay Pro CEO"
+                  alt="GeneraPay CEO"
                   className="ceo-avatar"
                 />
               </span>
@@ -98,13 +98,13 @@ export default function CEO() {
           <div className="company-copy">
 
             <p>
-              Elvis Halim founded CloudPay Pro
+              Elvis Halim founded GeneraPay
               with the goal of building modern financial
               infrastructure for businesses and customers.
             </p>
 
             <p>
-              Under this vision, CloudPay Pro is being
+              Under this vision, GeneraPay is being
               developed as a cloud-native fintech platform
               combining payments, transactions, security,
               financial records and analytics.
@@ -137,7 +137,7 @@ export default function CEO() {
           </h2>
 
           <p>
-            Explore the CloudPay Pro platform
+            Explore the GeneraPay platform
             and discover our vision.
           </p>
 
@@ -145,7 +145,7 @@ export default function CEO() {
             href="/about"
             className="btn btn-primary"
           >
-            About CloudPay Pro
+            About GeneraPay
             <ArrowRight size={18} />
           </a>
 

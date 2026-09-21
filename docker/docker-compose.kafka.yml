@@ -2,7 +2,7 @@ services:
 
   kafka:
     image: apache/kafka:4.0.1
-    container_name: cloudpay-kafka
+    container_name: generapay-kafka
     restart: unless-stopped
 
     ports:
@@ -35,34 +35,34 @@ services:
       - kafka-data:/tmp/kraft-combined-logs
 
     networks:
-      - cloudpay-network
+      - generapay-network
 
 
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
-    container_name: cloudpay-kafka-ui
+    container_name: generapay-kafka-ui
     restart: unless-stopped
 
     ports:
       - "${KAFKA_UI_PORT}:8080"
 
     environment:
-      KAFKA_CLUSTERS_0_NAME: cloudpay
+      KAFKA_CLUSTERS_0_NAME: generapay
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
 
     depends_on:
       - kafka
 
     networks:
-      - cloudpay-network
+      - generapay-network
 
 
 volumes:
   kafka-data:
-    name: cloudpay-kafka-data
+    name: generapay-kafka-data
 
 
 networks:
-  cloudpay-network:
-    name: cloudpay-network
+  generapay-network:
+    name: generapay-network
     driver: bridge

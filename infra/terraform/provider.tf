@@ -11,7 +11,7 @@ provider "aws" {
       Environment = var.environment
       ManagedBy   = "Terraform"
       Owner       = "DevOps"
-      Repository  = "cloudpay-pro"
+      Repository  = "generapay"
     }
   }
 }

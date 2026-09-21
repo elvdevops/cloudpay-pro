@@ -20,5 +20,7 @@ module.exports = {
   jwtSecret: process.env.JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "15m",
 
-  bcryptRounds: Number(process.env.BCRYPT_ROUNDS) || 12
+  bcryptRounds: Number(process.env.BCRYPT_ROUNDS) || 12,
+
+  redisUrl: process.env.REDIS_URL || 'redis://localhost:6379',
 };

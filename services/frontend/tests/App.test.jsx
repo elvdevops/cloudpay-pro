@@ -17,11 +17,11 @@ import App from "../src/App";
 
 
 describe(
-  "CloudPay Pro Frontend",
+  "GeneraPay Pro Frontend",
   () => {
 
     test(
-      "renders CloudPay Pro",
+      "renders GeneraPay Pro",
       () => {
 
         render(
@@ -32,7 +32,7 @@ describe(
 
         expect(
           screen.getAllByText(
-            /CloudPay/
+            /GeneraPay/
           ).length
         ).toBeGreaterThan(0);
 

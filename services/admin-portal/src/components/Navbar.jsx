@@ -36,7 +36,7 @@ export default function Navbar({
       </button>
 
       <div className="navbar-brand">
-        CloudPay Pro
+        GeneraPay
         <span>Admin</span>
       </div>
 

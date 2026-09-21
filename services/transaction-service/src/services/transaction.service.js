@@ -3,6 +3,7 @@ const { v4: uuidv4 } =
 
 const transactionRepository =
   require("../repositories/transaction.repository");
+const { publishTransactionCreated } = require('../messaging/kafka.producer');
 
 const ALLOWED_TYPES = [
   "PAYMENT",
@@ -145,6 +146,8 @@ async function createTransaction({
         idempotencyKey
       });
 
+  publishTransactionCreated(transaction).catch(err => console.error('[transaction-service] Kafka publish error:', err.message));
+
   return {
     transaction,
     duplicate: false
@@ -232,7 +235,8 @@ async function getTransactionsByPayment(
 
 async function updateTransactionStatus(
   transactionId,
-  status
+  status,
+  userId
 ) {
   if (
     !ALLOWED_STATUSES.includes(
@@ -252,7 +256,8 @@ async function updateTransactionStatus(
     await transactionRepository
       .updateStatus(
         transactionId,
-        status
+        status,
+        userId
       );
 
   if (!transaction) {

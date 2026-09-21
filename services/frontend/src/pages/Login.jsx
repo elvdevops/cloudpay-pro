@@ -37,7 +37,7 @@ export default function Login() {
     event.preventDefault();
 
     login({
-      name: "CloudPay User",
+      name: "GeneraPay User",
       email
     });
 
@@ -61,7 +61,7 @@ export default function Login() {
           </h1>
 
           <p>
-            Sign in to your CloudPay Pro account.
+            Sign in to your GeneraPay account.
           </p>
 
         </div>
@@ -129,7 +129,7 @@ export default function Login() {
 
 
         <p className="auth-footer">
-          New to CloudPay Pro?
+          New to GeneraPay?
           <Link to="/about">
             Learn more
           </Link>

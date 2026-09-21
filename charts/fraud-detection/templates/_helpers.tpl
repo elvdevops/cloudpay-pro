@@ -24,7 +24,7 @@ helm.sh/chart: {{ include "fraud-detection.chart" . }}
 app.kubernetes.io/name: {{ include "fraud-detection.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
-app.kubernetes.io/part-of: cloudpay
+app.kubernetes.io/part-of: generapay
 {{- end }}
 
 {{/*

@@ -1,7 +1,7 @@
 import api from "./api";
 
-const TOKEN_KEY = "cloudpay_admin_token";
-const ADMIN_KEY = "cloudpay_admin";
+const TOKEN_KEY = "generapay_admin_token";
+const ADMIN_KEY = "generapay_admin";
 
 const authService = {
   async login(credentials) {
@@ -18,7 +18,7 @@ const authService = {
      *
      * POST /auth/login
      *
-     * through the CloudPay API Gateway.
+     * through the GeneraPay API Gateway.
      */
 
     const admin = {

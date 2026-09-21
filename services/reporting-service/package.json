@@ -1,7 +1,7 @@
 {
-  "name": "cloudpay-reporting-service",
+  "name": "generapay-reporting-service",
   "version": "1.0.0",
-  "description": "Reporting and analytics service for CloudPay Pro",
+  "description": "Reporting and analytics service for GeneraPay",
   "main": "src/app.js",
   "scripts": {
     "start": "node src/app.js",
@@ -10,13 +10,13 @@
     "test:watch": "jest --watch"
   },
   "keywords": [
-    "cloudpay",
+    "generapay",
     "reporting",
     "analytics",
     "fintech",
     "microservice"
   ],
-  "author": "CloudPay Pro",
+  "author": "GeneraPay",
   "license": "MIT",
   "dependencies": {
     "cors": "^2.8.5",
@@ -24,7 +24,10 @@
     "express": "^5.1.0",
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
-    "pg": "^8.16.3"
+    "pg": "^8.16.3",
+    "prom-client": "^15.1.3",
+    "pino": "^9.4.0",
+    "pino-pretty": "^11.3.0"
   },
   "devDependencies": {
     "jest": "^30.0.5",

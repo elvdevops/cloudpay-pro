@@ -28,7 +28,7 @@ export default function Users() {
   ];
 
   return <div className="page">
-    <div className="page-header"><div><h1>Users</h1><p>Manage CloudPay Pro customers and merchants.</p></div></div>
+    <div className="page-header"><div><h1>Users</h1><p>Manage GeneraPay customers and merchants.</p></div></div>
     <div className="card">
       <div className="toolbar"><SearchBar value={search} onChange={setSearch} placeholder="Search users..." /></div>
       <DataTable columns={columns} data={pagination.paginatedItems} emptyMessage="No users match your search." />

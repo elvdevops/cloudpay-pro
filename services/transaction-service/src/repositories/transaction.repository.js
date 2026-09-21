@@ -215,14 +215,15 @@ async function createTransaction({
 
 async function updateStatus(
   transactionId,
-  status
+  status,
+  userId
 ) {
   const query = `
     UPDATE transactions
     SET
       status = $1,
       updated_at = NOW()
-    WHERE id = $2
+    WHERE id = $2 AND user_id = $3
     RETURNING
       id,
       transaction_reference,
@@ -244,7 +245,8 @@ async function updateStatus(
     query,
     [
       status,
-      transactionId
+      transactionId,
+      userId
     ]
   );
 

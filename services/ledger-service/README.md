@@ -1,6 +1,6 @@
-# CloudPay Pro - Ledger Service
+# GeneraPay - Ledger Service
 
-The ledger service is the accounting engine of CloudPay Pro.
+The ledger service is the accounting engine of GeneraPay.
 
 It provides double-entry bookkeeping and maintains immutable financial accounting records.
 

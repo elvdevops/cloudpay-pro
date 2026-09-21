@@ -2,9 +2,9 @@ apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
 metadata:
   name: gateway-vpa
-  namespace: cloudpay-dev
+  namespace: generapay-dev
   labels:
-    app.kubernetes.io/part-of: cloudpay
+    app.kubernetes.io/part-of: generapay
     app.kubernetes.io/component: gateway
 spec:
   targetRef:
@@ -24,18 +24,15 @@ spec:
         maxAllowed:
           cpu: 2
           memory: 4Gi
-        controlledResources:
-          - cpu
-          - memory
 
 ---
 apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
 metadata:
   name: auth-service-vpa
-  namespace: cloudpay-dev
+  namespace: generapay-dev
   labels:
-    app.kubernetes.io/part-of: cloudpay
+    app.kubernetes.io/part-of: generapay
     app.kubernetes.io/component: auth-service
 spec:
   targetRef:
@@ -55,18 +52,15 @@ spec:
         maxAllowed:
           cpu: 2
           memory: 4Gi
-        controlledResources:
-          - cpu
-          - memory
 
 ---
 apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
 metadata:
   name: payment-service-vpa
-  namespace: cloudpay-dev
+  namespace: generapay-dev
   labels:
-    app.kubernetes.io/part-of: cloudpay
+    app.kubernetes.io/part-of: generapay
     app.kubernetes.io/component: payment-service
 spec:
   targetRef:
@@ -86,18 +80,15 @@ spec:
         maxAllowed:
           cpu: 4
           memory: 8Gi
-        controlledResources:
-          - cpu
-          - memory
 
 ---
 apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
 metadata:
   name: transaction-service-vpa
-  namespace: cloudpay-dev
+  namespace: generapay-dev
   labels:
-    app.kubernetes.io/part-of: cloudpay
+    app.kubernetes.io/part-of: generapay
     app.kubernetes.io/component: transaction-service
 spec:
   targetRef:
@@ -117,7 +108,4 @@ spec:
         maxAllowed:
           cpu: 4
           memory: 8Gi
-        controlledResources:
-          - cpu
-          - memory
 

@@ -112,7 +112,7 @@ export default function Login() {
           <h1>Welcome, Admin</h1>
 
           <p>
-            Sign in to your CloudPay Pro administration portal.
+            Sign in to your GeneraPay administration portal.
           </p>
         </div>
 
@@ -147,7 +147,7 @@ export default function Login() {
                 id="email"
                 name="email"
                 type="email"
-                placeholder="admin@cloudpay.com"
+                placeholder="admin@generapay.com"
                 value={form.email}
                 onChange={handleChange}
                 autoComplete="email"
@@ -230,7 +230,7 @@ export default function Login() {
           <ShieldCheck size={16} />
 
           <span>
-            Secure CloudPay Pro Admin Access
+            Secure GeneraPay Admin Access
           </span>
         </div>
 

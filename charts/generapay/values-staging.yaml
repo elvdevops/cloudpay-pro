@@ -1,0 +1,102 @@
+global:
+  image:
+    # TODO: Set to ECR registry from Terraform output: aws_ecr_repository.<name>.repository_url prefix
+    # Format: 300042230284.dkr.ecr.us-east-1.amazonaws.com
+    registry: ''
+    tag: ''  # TODO: set to git SHA or release tag in CI/CD
+  environment: staging
+  image:
+    pullPolicy: IfNotPresent
+    tag: staging
+  config:
+    logLevel: info
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 1
+      memory: 1Gi
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 75
+  pdb:
+    enabled: true
+    minAvailable: 1
+  monitoring:
+    enabled: true
+    metricsPort: 8080
+  secrets:
+    existingSecret: generapay-runtime-secrets
+frontend:
+  replicaCount: 2
+  image:
+    tag: staging
+adminPortal:
+  enabled: true
+  replicaCount: 2
+  image:
+    tag: staging
+gateway:
+  replicaCount: 2
+  image:
+    tag: staging
+authService:
+  replicaCount: 2
+  image:
+    tag: staging
+userService:
+  replicaCount: 2
+  image:
+    tag: staging
+paymentService:
+  replicaCount: 2
+  image:
+    tag: staging
+transactionService:
+  replicaCount: 2
+  image:
+    tag: staging
+ledgerService:
+  replicaCount: 2
+  image:
+    tag: staging
+notificationService:
+  replicaCount: 2
+  image:
+    tag: staging
+reportingService:
+  replicaCount: 2
+  image:
+    tag: staging
+fraudDetection:
+  replicaCount: 2
+  image:
+    tag: staging
+auditService:
+  replicaCount: 2
+  image:
+    tag: staging
+platform:
+  enabled: false
+ingress:
+  enabled: true
+  className: alb
+  scheme: internet-facing
+  targetType: ip
+  groupName: generapay
+  certificateArn: ''
+  sslRedirect: '443'
+  healthcheckPath: /health
+  frontend:
+    host: staging.generapay.example.com
+    path: /
+  gateway:
+    host: staging.generapay.example.com
+    path: /api
+  adminPortal:
+    host: admin-staging.generapay.example.com
+    path: /

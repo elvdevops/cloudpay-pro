@@ -19,6 +19,8 @@ const {
 const app = express();
 
 app.use(helmet());
+app.use(requestLogger);
+app.use(metricsMiddleware);
 app.use(cors());
 app.use(express.json());
 
@@ -28,6 +30,8 @@ app.get("/health", (req, res) => {
     service: "transaction-service",
     environment: nodeEnv
   });
+
+app.get('/metrics', metricsHandler);
 });
 
 app.use(
@@ -37,11 +41,18 @@ app.use(
 
 app.use(errorHandler);
 
+const { initProducer } = require('./messaging/kafka.producer');
+const { metricsMiddleware, metricsHandler } = require('./middleware/metrics.middleware');
+const { requestLogger } = require('./middleware/logger.middleware');
+
 if (require.main === module) {
-  app.listen(port, () => {
-    console.log(
-      `Transaction service running on port ${port}`
-    );
+  initProducer().then(() => {
+    app.listen(port, () => {
+      console.log(`Transaction service running on port ${port}`);
+    });
+  }).catch((err) => {
+    console.error('Startup error:', err);
+    process.exit(1);
   });
 }
 

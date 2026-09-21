@@ -1,6 +1,6 @@
-# CloudPay Pro - Auth Service
+# GeneraPay - Auth Service
 
-Authentication microservice for the CloudPay Pro fintech platform.
+Authentication microservice for the GeneraPay fintech platform.
 
 ## Responsibilities
 

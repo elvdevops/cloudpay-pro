@@ -9,7 +9,7 @@ export default function useTheme() {
     useState(() => {
       return (
         localStorage.getItem(
-          "cloudpay_theme"
+          "generapay_theme"
         ) || "light"
       );
     });
@@ -23,7 +23,7 @@ export default function useTheme() {
       );
 
     localStorage.setItem(
-      "cloudpay_theme",
+      "generapay_theme",
       theme
     );
   }, [theme]);

@@ -1,4 +1,4 @@
-# CloudPay Pro - Production Environment
+# GeneraPay - Production Environment
 
 This directory contains the Terraform configuration for the **production** environment.
 
@@ -6,7 +6,7 @@ This directory contains the Terraform configuration for the **production** envir
 
 ## Purpose
 
-The production environment hosts the live CloudPay Pro platform and is intended for real customer workloads.
+The production environment hosts the live GeneraPay platform and is intended for real customer workloads.
 
 It is designed to provide:
 
@@ -40,7 +40,7 @@ Terraform state is stored in:
 
 **S3 Bucket**
 
-cloudpay-pro-terraform-state
+generapay-terraform-state
 
 **State File**
 
@@ -48,7 +48,7 @@ prod/terraform.tfstate
 
 **Lock Table**
 
-cloudpay-pro-terraform-locks
+generapay-terraform-locks
 
 ---
 

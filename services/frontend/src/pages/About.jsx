@@ -48,7 +48,7 @@ export default function About() {
           </h1>
 
           <p>
-            CloudPay Pro is being built to simplify
+            GeneraPay is being built to simplify
             the way businesses and customers interact
             with digital payments and financial services.
           </p>
@@ -77,7 +77,7 @@ export default function About() {
           <div className="company-copy">
 
             <p>
-              CloudPay Pro is a modern fintech platform
+              GeneraPay is a modern fintech platform
               designed around the needs of businesses
               operating in an increasingly digital economy.
             </p>

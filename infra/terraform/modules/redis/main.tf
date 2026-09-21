@@ -32,7 +32,7 @@ resource "aws_elasticache_replication_group" "this" {
 
   replication_group_id = "${var.project_name}-${var.environment}"
 
-  description = "CloudPay Redis"
+  description = "GeneraPay Redis"
 
   engine = "redis"
 

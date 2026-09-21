@@ -1,0 +1,71 @@
+CloudPay has been deployed successfully.
+
+Release:
+  {{ .Release.Name }}
+
+Namespace:
+  {{ .Release.Namespace }}
+
+Environment:
+  {{ .Values.global.environment }}
+
+Chart:
+  {{ .Chart.Name }}-{{ .Chart.Version }}
+
+Application Version:
+  {{ .Chart.AppVersion }}
+
+Enabled components:
+
+  Frontend:
+    {{ .Values.frontend.enabled }}
+
+  Admin Portal:
+    {{ .Values.adminPortal.enabled }}
+
+  Gateway:
+    {{ .Values.gateway.enabled }}
+
+  Auth Service:
+    {{ .Values.authService.enabled }}
+
+  User Service:
+    {{ .Values.userService.enabled }}
+
+  Payment Service:
+    {{ .Values.paymentService.enabled }}
+
+  Transaction Service:
+    {{ .Values.transactionService.enabled }}
+
+  Ledger Service:
+    {{ .Values.ledgerService.enabled }}
+
+  Notification Service:
+    {{ .Values.notificationService.enabled }}
+
+  Reporting Service:
+    {{ .Values.reportingService.enabled }}
+
+  Fraud Detection:
+    {{ .Values.fraudDetection.enabled }}
+
+  Audit Service:
+    {{ .Values.auditService.enabled }}
+
+Next steps:
+
+  1. Check Helm release:
+     helm status {{ .Release.Name }} -n {{ .Release.Namespace }}
+
+  2. Check workloads:
+     kubectl get pods -n {{ .Release.Namespace }}
+
+  3. Check services:
+     kubectl get services -n {{ .Release.Namespace }}
+
+  4. Check ingress:
+     kubectl get ingress -n {{ .Release.Namespace }}
+
+  5. Check Helm dependencies:
+     helm dependency list charts/cloudpay

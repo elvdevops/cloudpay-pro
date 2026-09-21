@@ -54,6 +54,8 @@ app.get(
       environment:
         nodeEnv
     });
+
+app.get('/metrics', metricsHandler);
   }
 );
 
@@ -69,17 +71,19 @@ app.use(
 );
 
 
-if (
-  require.main === module
-) {
-  app.listen(
-    port,
-    () => {
-      console.log(
-        `Fraud detection service running on port ${port}`
-      );
-    }
-  );
+const { initConsumer } = require('./messaging/kafka.consumer');
+const { metricsMiddleware, metricsHandler } = require('./middleware/metrics.middleware');
+const { requestLogger } = require('./middleware/logger.middleware');
+
+if (require.main === module) {
+  initConsumer().then(() => {
+    app.listen(port, () => {
+      console.log(`Fraud detection service running on port ${port}`);
+    });
+  }).catch((err) => {
+    console.error('Startup error:', err);
+    process.exit(1);
+  });
 }
 
 

@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "NotificationRequested",
+  "type": "object",
+  "required": ["eventId", "eventType", "version", "timestamp", "payload"],
+  "properties": {
+    "eventId":   { "type": "string", "format": "uuid" },
+    "eventType": { "type": "string", "const": "notification.requested" },
+    "version":   { "type": "string", "const": "1.0" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "payload": {
+      "type": "object",
+      "required": ["userId", "channel", "notificationType", "recipient", "message"],
+      "properties": {
+        "userId":           { "type": "string", "format": "uuid" },
+        "channel":          { "type": "string", "enum": ["EMAIL", "SMS", "PUSH"] },
+        "notificationType": { "type": "string" },
+        "recipient":        { "type": "string" },
+        "subject":          { "type": "string" },
+        "message":          { "type": "string" },
+        "metadata":         { "type": "object" },
+        "idempotencyKey":   { "type": "string" }
+      }
+    }
+  }
+}

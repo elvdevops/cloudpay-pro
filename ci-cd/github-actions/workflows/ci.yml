@@ -1,0 +1,137 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+env:
+  AWS_REGION: us-east-1
+  ECR_REGISTRY: 300042230284.dkr.ecr.us-east-1.amazonaws.com
+
+jobs:
+  detect-changes:
+    runs-on: ubuntu-24.04
+    outputs:
+      services: ${{ steps.filter.outputs.changes }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            gateway: services/gateway/**
+            auth-service: services/auth-service/**
+            user-service: services/user-service/**
+            payment-service: services/payment-service/**
+            transaction-service: services/transaction-service/**
+            ledger-service: services/ledger-service/**
+            notification-service: services/notification-service/**
+            reporting-service: services/reporting-service/**
+            fraud-detection: services/fraud-detection/**
+            audit-service: services/audit-service/**
+            frontend: services/frontend/**
+            admin-portal: services/admin-portal/**
+
+  lint-and-test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        service:
+          - gateway
+          - auth-service
+          - user-service
+          - payment-service
+          - transaction-service
+          - ledger-service
+          - notification-service
+          - reporting-service
+          - fraud-detection
+          - audit-service
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: services/${{ matrix.service }}/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+        working-directory: services/${{ matrix.service }}
+      - name: Run tests
+        run: npm test
+        working-directory: services/${{ matrix.service }}
+        env:
+          NODE_ENV: test
+          DATABASE_URL: postgresql://test:test@localhost:5432/test
+          JWT_SECRET: test-secret-for-ci-only
+          REDIS_URL: redis://localhost:6379
+
+  terraform-validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '~1.9'
+      - name: Terraform fmt check
+        run: terraform fmt -check -recursive
+        working-directory: infra/terraform
+      - name: Terraform validate
+        run: |
+          terraform init -backend=false
+          terraform validate
+        working-directory: infra/terraform
+
+  build-and-push:
+    needs: [lint-and-test]
+    runs-on: ubuntu-24.04
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    permissions:
+      id-token: write
+      contents: read
+    strategy:
+      matrix:
+        service:
+          - gateway
+          - auth-service
+          - user-service
+          - payment-service
+          - transaction-service
+          - ledger-service
+          - notification-service
+          - reporting-service
+          - fraud-detection
+          - audit-service
+          - frontend
+          - admin-portal
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::300042230284:role/generapay-github-actions
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Login to ECR
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Build and push image
+        run: |
+          IMAGE_TAG=${{ github.sha }}
+          IMAGE=${{ env.ECR_REGISTRY }}/generapay-${{ matrix.service }}
+          docker build \
+            --tag $IMAGE:$IMAGE_TAG \
+            --tag $IMAGE:latest \
+            --file services/${{ matrix.service }}/Dockerfile \
+            services/${{ matrix.service }}
+          docker push $IMAGE:$IMAGE_TAG
+          docker push $IMAGE:latest
+          echo "IMAGE_URI=$IMAGE:$IMAGE_TAG" >> $GITHUB_ENV
+      - name: Scan image with Trivy
+        uses: aquasecurity/trivy-action@0.24.0
+        with:
+          image-ref: ${{ env.IMAGE_URI }}
+          format: table
+          exit-code: 1
+          ignore-unfixed: true
+          severity: CRITICAL,HIGH

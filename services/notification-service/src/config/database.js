@@ -11,7 +11,7 @@ const pool = new Pool({
   ssl:
     nodeEnv === "production"
       ? {
-          rejectUnauthorized: false
+          rejectUnauthorized: process.env.SSL_REJECT_UNAUTHORIZED !== 'false'
         }
       : false
 });

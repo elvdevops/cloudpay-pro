@@ -1,6 +1,6 @@
-# CloudPay Pro - Reporting Service
+# GeneraPay - Reporting Service
 
-The Reporting Service provides aggregated financial, transaction, payment, fraud, and operational reports for CloudPay Pro.
+The Reporting Service provides aggregated financial, transaction, payment, fraud, and operational reports for GeneraPay.
 
 ## Responsibilities
 

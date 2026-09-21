@@ -2,7 +2,7 @@ services:
 
   prometheus:
     image: prom/prometheus:v2.55.1
-    container_name: cloudpay-prometheus
+    container_name: generapay-prometheus
     restart: unless-stopped
 
     ports:
@@ -17,11 +17,11 @@ services:
       - "--storage.tsdb.path=/prometheus"
 
     networks:
-      - cloudpay-network
+      - generapay-network
 
   grafana:
     image: grafana/grafana:11.3.0
-    container_name: cloudpay-grafana
+    container_name: generapay-grafana
     restart: unless-stopped
 
     ports:
@@ -33,21 +33,53 @@ services:
 
     volumes:
       - grafana-data:/var/lib/grafana
+      - ../platform/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ../platform/monitoring/grafana/dashboards:/etc/grafana/dashboards:ro
 
     depends_on:
       - prometheus
 
     networks:
-      - cloudpay-network
+      - generapay-network
+
+  loki:
+    image: grafana/loki:3.2.0
+    container_name: generapay-loki
+    restart: unless-stopped
+    ports:
+      - "3100:3100"
+    volumes:
+      - ../platform/monitoring/loki/loki-config.yaml:/etc/loki/local-config.yaml:ro
+      - loki-data:/loki
+    command: -config.file=/etc/loki/local-config.yaml
+    networks:
+      - generapay-network
+
+  promtail:
+    image: grafana/promtail:3.2.0
+    container_name: generapay-promtail
+    restart: unless-stopped
+    volumes:
+      - ../platform/monitoring/promtail/promtail-config.yaml:/etc/promtail/config.yaml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /var/log:/var/log:ro
+    command: -config.file=/etc/promtail/config.yaml
+    depends_on:
+      - loki
+    networks:
+      - generapay-network
 
 volumes:
   prometheus-data:
-    name: cloudpay-prometheus-data
+    name: generapay-prometheus-data
 
   grafana-data:
-    name: cloudpay-grafana-data
+    name: generapay-grafana-data
+
+  loki-data:
+    name: generapay-loki-data
 
 networks:
-  cloudpay-network:
-    name: cloudpay-network
+  generapay-network:
+    name: generapay-network
     driver: bridge

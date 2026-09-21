@@ -93,7 +93,7 @@ export default function Sidebar({
 
         <div>
           <strong>
-            CloudPay Pro
+            GeneraPay
           </strong>
 
           <span>

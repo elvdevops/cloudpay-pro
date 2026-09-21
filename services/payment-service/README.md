@@ -1,6 +1,6 @@
-# CloudPay Pro - Payment Service
+# GeneraPay - Payment Service
 
-Core payment processing microservice for CloudPay Pro.
+Core payment processing microservice for GeneraPay.
 
 ## Responsibilities
 

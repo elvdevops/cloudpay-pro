@@ -28,7 +28,7 @@ variable "security_group" {
 
 variable "database_name" {
   type    = string
-  default = "cloudpay"
+  default = "generapay"
 }
 
 variable "master_username" {

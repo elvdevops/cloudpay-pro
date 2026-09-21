@@ -228,14 +228,12 @@ async function postJournalEntry({
     }
   }
 
-  if (
-    Math.abs(
-      totalDebits -
-      totalCredits
-    ) > 0.000001
-  ) {
+  const PRECISION = 100000000; // 10^8 subunits
+  const debitsInt  = Math.round(totalDebits  * PRECISION);
+  const creditsInt = Math.round(totalCredits * PRECISION);
+  if (debitsInt !== creditsInt) {
     throw createError(
-      "Ledger transaction is not balanced: total debits must equal total credits",
+      `Ledger transaction is not balanced: total debits ${totalDebits} must equal total credits ${totalCredits}`,
       400
     );
   }

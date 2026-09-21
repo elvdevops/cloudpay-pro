@@ -153,14 +153,15 @@ async function createPayment({
 
 async function updateStatus(
   paymentId,
-  status
+  status,
+  userId
 ) {
   const query = `
     UPDATE payments
     SET
       status = $1,
       updated_at = NOW()
-    WHERE id = $2
+    WHERE id = $2 AND user_id = $3
     RETURNING
       id,
       payment_reference,
@@ -177,7 +178,7 @@ async function updateStatus(
 
   const result = await pool.query(
     query,
-    [status, paymentId]
+    [status, paymentId, userId]
   );
 
   return result.rows[0] || null;

@@ -1,13 +1,13 @@
 apiVersion: v2
 name: admin-portal
-description: CloudPay Admin Portal Helm subchart
+description: GeneraPay Admin Portal Helm subchart
 type: application
 version: 0.1.0
 appVersion: "1.0.0"
 keywords:
-  - cloudpay
+  - generapay
   - fintech
   - kubernetes
   - admin-portal
 maintainers:
-  - name: CloudPay DevOps Team
+  - name: GeneraPay DevOps Team

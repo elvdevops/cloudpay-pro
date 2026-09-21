@@ -1,6 +1,6 @@
-# CloudPay Pro - API Gateway
+# GeneraPay - API Gateway
 
-The API Gateway is the single HTTP entry point for clients communicating with CloudPay Pro microservices.
+The API Gateway is the single HTTP entry point for clients communicating with GeneraPay microservices.
 
 ## Responsibilities
 

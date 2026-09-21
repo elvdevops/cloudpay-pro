@@ -1,0 +1,18 @@
+{{- $root := . -}}
+{{- range $key, $cfg := dict "frontend" .Values.frontend "admin-portal" .Values.adminPortal "gateway" .Values.gateway "auth-service" .Values.authService "user-service" .Values.userService "payment-service" .Values.paymentService "transaction-service" .Values.transactionService "ledger-service" .Values.ledgerService "notification-service" .Values.notificationService "reporting-service" .Values.reportingService "fraud-detection" .Values.fraudDetection "audit-service" .Values.auditService }}
+{{- if and $cfg.enabled $cfg.pdb.enabled }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ $root.Release.Name }}-{{ $key }}
+  labels:
+    {{- include "generapay.labels" $root | nindent 4 }}
+spec:
+  minAvailable: {{ $cfg.pdb.minAvailable }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ $key }}
+      app.kubernetes.io/instance: {{ $root.Release.Name }}
+{{- end }}
+{{- end }}

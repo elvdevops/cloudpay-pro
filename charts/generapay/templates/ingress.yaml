@@ -1,0 +1,60 @@
+{{- if .Values.ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    {{- include "generapay.labels" . | nindent 4 }}
+  annotations:
+    alb.ingress.kubernetes.io/scheme: {{ .Values.ingress.scheme | quote }}
+    alb.ingress.kubernetes.io/target-type: {{ .Values.ingress.targetType | quote }}
+    alb.ingress.kubernetes.io/group.name: {{ .Values.ingress.groupName | quote }}
+    alb.ingress.kubernetes.io/healthcheck-path: {{ .Values.ingress.healthcheckPath | quote }}
+    {{- if .Values.ingress.certificateArn }}
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80},{"HTTPS":443}]'
+
+    alb.ingress.kubernetes.io/certificate-arn: {{ .Values.ingress.certificateArn | quote }}
+    alb.ingress.kubernetes.io/ssl-redirect: {{ .Values.ingress.sslRedirect | quote }}
+    {{- else }}
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
+    {{- end }}
+spec:
+  ingressClassName: {{ .Values.ingress.className }}
+  rules:
+    {{- if .Values.frontend.enabled }}
+    - host: {{ required "ingress.frontend.host is required" .Values.ingress.frontend.host | quote }}
+      http:
+        paths:
+          - path: {{ .Values.ingress.frontend.path }}
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .Release.Name }}-frontend
+                port:
+                  number: {{ .Values.frontend.service.port }}
+    {{- end }}
+    {{- if .Values.gateway.enabled }}
+    - host: {{ required "ingress.gateway.host is required" .Values.ingress.gateway.host | quote }}
+      http:
+        paths:
+          - path: {{ .Values.ingress.gateway.path }}
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .Release.Name }}-gateway
+                port:
+                  number: {{ .Values.gateway.service.port }}
+    {{- end }}
+    {{- if and .Values.adminPortal.enabled .Values.ingress.adminPortal.host }}
+    - host: {{ .Values.ingress.adminPortal.host | quote }}
+      http:
+        paths:
+          - path: {{ .Values.ingress.adminPortal.path }}
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .Release.Name }}-admin-portal
+                port:
+                  number: {{ .Values.adminPortal.service.port }}
+    {{- end }}
+{{- end }}

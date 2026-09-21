@@ -85,9 +85,9 @@ terraform destroy -var-file="terraform.tfvars"
 
 Terraform state is stored remotely in:
 
-- **S3 Bucket:** `cloudpay-pro-terraform-state`
+- **S3 Bucket:** `generapay-terraform-state`
 - **State Key:** `dev/terraform.tfstate`
-- **Lock Table:** `cloudpay-pro-terraform-locks`
+- **Lock Table:** `generapay-terraform-locks`
 
 ---
 
