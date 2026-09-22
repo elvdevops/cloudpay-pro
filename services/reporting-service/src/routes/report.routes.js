@@ -1,69 +1,23 @@
-const express =
-  require("express");
+'use strict';
 
-const controller =
-  require(
-    "../controllers/report.controller"
-  );
+const express = require('express');
 
-const {
-  authenticate
-} = require(
-  "../middleware/auth.middleware"
-);
+const controller = require('../controllers/report.controller');
 
+const { authenticate }  = require('../middleware/auth.middleware');
+const { requireRole }   = require('../../../../shared/middleware/role');
 
-const router =
-  express.Router();
+const router = express.Router();
 
+// All report endpoints require authentication AND admin role.
+const adminOnly = [authenticate, requireRole('admin')];
 
-router.get(
-  "/dashboard",
-  authenticate,
-  controller.getDashboard
-);
-
-
-router.get(
-  "/transactions/summary",
-  authenticate,
-  controller.getTransactionSummary
-);
-
-
-router.get(
-  "/transactions/daily",
-  authenticate,
-  controller.getDailyTransactions
-);
-
-
-router.get(
-  "/payments/summary",
-  authenticate,
-  controller.getPaymentSummary
-);
-
-
-router.get(
-  "/payments/daily",
-  authenticate,
-  controller.getDailyPayments
-);
-
-
-router.get(
-  "/fraud/summary",
-  authenticate,
-  controller.getFraudSummary
-);
-
-
-router.get(
-  "/revenue/summary",
-  authenticate,
-  controller.getRevenueSummary
-);
-
+router.get('/dashboard',             ...adminOnly, controller.getDashboard);
+router.get('/transactions/summary',  ...adminOnly, controller.getTransactionSummary);
+router.get('/transactions/daily',    ...adminOnly, controller.getDailyTransactions);
+router.get('/payments/summary',      ...adminOnly, controller.getPaymentSummary);
+router.get('/payments/daily',        ...adminOnly, controller.getDailyPayments);
+router.get('/fraud/summary',         ...adminOnly, controller.getFraudSummary);
+router.get('/revenue/summary',       ...adminOnly, controller.getRevenueSummary);
 
 module.exports = router;

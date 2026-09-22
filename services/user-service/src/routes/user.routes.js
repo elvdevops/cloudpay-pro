@@ -1,30 +1,19 @@
-const express = require("express");
+'use strict';
 
-const userController =
-  require("../controllers/user.controller");
+const express = require('express');
 
-const {
-  authenticate
-} = require("../middleware/auth.middleware");
+const userController = require('../controllers/user.controller');
+
+const { authenticate } = require('../middleware/auth.middleware');
+const { requireRole }  = require('../../../../shared/middleware/role');
 
 const router = express.Router();
 
-router.get(
-  "/me",
-  authenticate,
-  userController.getProfile
-);
+// Any authenticated user can read/update their own profile
+router.get('/me',  authenticate, userController.getProfile);
+router.patch('/me', authenticate, userController.updateProfile);
 
-router.patch(
-  "/me",
-  authenticate,
-  userController.updateProfile
-);
-
-router.patch(
-  "/me/kyc",
-  authenticate,
-  userController.updateKycStatus
-);
+// KYC status changes are admin-only — self-service KYC is a compliance violation
+router.patch('/me/kyc', authenticate, requireRole('admin'), userController.updateKycStatus);
 
 module.exports = router;

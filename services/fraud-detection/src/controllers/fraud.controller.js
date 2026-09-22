@@ -10,11 +10,29 @@ async function assessTransaction(
   next
 ) {
   try {
-    const result =
-      await fraudService
-        .assessTransaction(
-          req.body
-        );
+    // Whitelist only the fields the service expects — discard any extra attacker-supplied fields.
+    const {
+      transactionId,
+      userId,
+      amount,
+      currency,
+      paymentMethod,
+      ipAddress,
+      deviceId,
+      merchantId,
+    } = req.body;
+
+    const result = await fraudService.assessTransaction({
+      transactionId,
+      userId,
+      amount,
+      currency,
+      paymentMethod,
+      ipAddress,
+      deviceId,
+      merchantId,
+    });
+
 
     return res
       .status(

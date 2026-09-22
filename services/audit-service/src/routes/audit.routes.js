@@ -1,55 +1,21 @@
-const express =
-  require("express");
+'use strict';
 
-const controller =
-  require(
-    "../controllers/audit.controller"
-  );
+const express = require('express');
 
-const {
-  authenticate
-} = require(
-  "../middleware/auth.middleware"
-);
+const controller = require('../controllers/audit.controller');
 
+const { authenticate } = require('../middleware/auth.middleware');
+const { requireRole }  = require('../../../../shared/middleware/role');
 
-const router =
-  express.Router();
+const router = express.Router();
 
+// Write: any authenticated service/user may create audit events
+router.post('/', authenticate, controller.createAuditEvent);
 
-router.post(
-  "/",
-  authenticate,
-  controller.createAuditEvent
-);
-
-
-router.get(
-  "/search/resource",
-  authenticate,
-  controller.getResourceAudit
-);
-
-
-router.get(
-  "/search/actor",
-  authenticate,
-  controller.getActorAudit
-);
-
-
-router.get(
-  "/search/service",
-  authenticate,
-  controller.getServiceAudit
-);
-
-
-router.get(
-  "/:id",
-  authenticate,
-  controller.getAuditById
-);
-
+// Reads: restricted to admin — audit logs contain sensitive operational data
+router.get('/search/resource', authenticate, requireRole('admin'), controller.getResourceAudit);
+router.get('/search/actor',    authenticate, requireRole('admin'), controller.getActorAudit);
+router.get('/search/service',  authenticate, requireRole('admin'), controller.getServiceAudit);
+router.get('/:id',             authenticate, requireRole('admin'), controller.getAuditById);
 
 module.exports = router;

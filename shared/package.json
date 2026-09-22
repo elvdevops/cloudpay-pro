@@ -5,6 +5,9 @@
   "main": "index.js",
   "private": true,
   "dependencies": {
-    "jsonwebtoken": "^9.0.2"
+    "jsonwebtoken": "^9.0.2",
+    "pino": "^9.4.0",
+    "pino-pretty": "^11.3.0",
+    "prom-client": "^15.1.3"
   }
 }

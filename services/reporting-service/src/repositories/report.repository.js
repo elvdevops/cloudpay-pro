@@ -202,7 +202,7 @@ async function getFraudSummary({
         WHERE decision = 'BLOCKED'
       )::INTEGER AS blocked
 
-    FROM fraud_checks
+    FROM fraud_assessments
 
     WHERE created_at >= $1
       AND created_at < $2

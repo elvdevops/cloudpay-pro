@@ -1,14 +1,15 @@
 services:
 
   frontend:
-    environment:
-      NODE_ENV: development
-      VITE_API_URL: http://localhost:${GATEWAY_PORT}
+    build:
+      args:
+        VITE_API_URL: http://localhost:${GATEWAY_PORT}/api/v1
 
   admin-portal:
-    environment:
-      NODE_ENV: development
-      VITE_API_URL: http://localhost:${GATEWAY_PORT}
+    build:
+      args:
+        VITE_API_URL: http://localhost:${GATEWAY_PORT}/api/v1
+
 
   gateway:
     environment:

@@ -25,6 +25,11 @@ module.exports = {
   nodeEnv:               process.env.NODE_ENV || 'development',
   port:                  Number(process.env.PORT) || 3000,
   jwtSecret:             process.env.JWT_SECRET,
+  // Comma-separated list of allowed CORS origins; empty = allow all (dev only)
+  allowedOrigins:        (process.env.ALLOWED_ORIGINS || '')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean),
   authServiceUrl:        process.env.AUTH_SERVICE_URL,
   userServiceUrl:        process.env.USER_SERVICE_URL,
   paymentServiceUrl:     process.env.PAYMENT_SERVICE_URL,

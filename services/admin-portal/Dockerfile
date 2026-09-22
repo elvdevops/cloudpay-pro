@@ -8,6 +8,10 @@ RUN npm ci
 
 COPY . .
 
+# Receive the API URL at build time so Vite bakes it into the bundle
+ARG VITE_API_URL=http://localhost:3000/api/v1
+ENV VITE_API_URL=${VITE_API_URL}
+
 RUN npm run build
 
 

@@ -1,17 +1,17 @@
-const express = require("express");
-const helmet = require("helmet");
-const cors = require("cors");
+'use strict';
 
-const { port, nodeEnv } = require("./config/env");
+const express = require('express');
+const helmet  = require('helmet');
+const cors    = require('cors');
+const compression = require('compression');
 
-const authRoutes =
-  require("./routes/auth.routes");
+const { port, nodeEnv } = require('./config/env');
 
-const {
-  errorHandler
-} = require("./middleware/error.middleware");
+const authRoutes = require('./routes/auth.routes');
+
+const { errorHandler }                     = require('./middleware/error.middleware');
 const { metricsMiddleware, metricsHandler } = require('./middleware/metrics.middleware');
-const { requestLogger } = require('./middleware/logger.middleware');
+const { requestLogger }                     = require('./middleware/logger.middleware');
 
 const app = express();
 
@@ -19,30 +19,26 @@ app.use(helmet());
 app.use(requestLogger);
 app.use(metricsMiddleware);
 app.use(cors());
+app.use(compression());
 app.use(express.json());
 
-app.get("/health", (req, res) => {
+app.get('/health', (req, res) => {
   res.status(200).json({
-    status: "healthy",
-    service: "auth-service",
-    environment: nodeEnv
+    status:      'healthy',
+    service:     'auth-service',
+    environment: nodeEnv,
   });
-
-app.get('/metrics', metricsHandler);
 });
 
-app.use(
-  "/api/v1/auth",
-  authRoutes
-);
+app.get('/metrics', metricsHandler);
+
+app.use('/api/v1/auth', authRoutes);
 
 app.use(errorHandler);
 
 if (require.main === module) {
   app.listen(port, () => {
-    console.log(
-      `Auth service running on port ${port}`
-    );
+    console.log(`Auth service running on port ${port}`);
   });
 }
 
